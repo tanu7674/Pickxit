@@ -1,0 +1,19 @@
+{
+  "name": "pickxit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Pickxit (SnapID Studio): document photo resizer. Test harness only; the app itself has no build step.",
+  "scripts": {
+    "serve": "node tests/serve.mjs",
+    "test": "npm run test:unit && npm run test:e2e",
+    "test:unit": "vitest run",
+    "test:e2e": "playwright test",
+    "coverage": "playwright test && echo 'Coverage report: coverage/'"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "jsdom": "^25.0.0",
+    "vitest": "^2.1.0"
+  }
+}

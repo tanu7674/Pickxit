@@ -1,0 +1,36 @@
+# Runs the QE PR test gap reviewer (milestone 1 of the QE agent suite) on each PR.
+# Needs the repo secret ANTHROPIC_API_KEY.
+name: QE gap review
+on:
+  pull_request:
+    types: [opened, synchronize, ready_for_review]
+
+permissions:
+  contents: write       # pushes verified tests to qe/tests-for-pr-<n>
+  pull-requests: write  # posts the review comment
+
+jobs:
+  review:
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Run tests with coverage
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          npm run test:e2e || true
+      - uses: tanu7674/qe-agent-suite@main
+        with:
+          anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
+          coverage: coverage/lcov.info
+          setup-cmd: npm ci
+          budget-usd: "3"
+          companion-branch: "true"
