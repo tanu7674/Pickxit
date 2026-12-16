@@ -1,5 +1,6 @@
 // Converts raw V8 coverage of the inline <script> blocks back to index.html line
-// numbers and writes coverage/lcov.info and coverage/cobertura-coverage.xml.
+// numbers and writes coverage/lcov.info, coverage/cobertura-coverage.xml and
+// coverage/coverage.json (coverage.py format with per-test contexts).
 import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { RAW_DIR } from './fixtures.js';
@@ -46,6 +47,25 @@ export function lineHits(html, entries) {
   return hits;
 }
 
+function writeContexts(perTest) {
+  const executed = new Set();
+  const missing = new Set();
+  const contexts = {};
+  for (const [testId, hits] of perTest) {
+    for (const [line, c] of hits) {
+      if (c > 0) {
+        executed.add(line);
+        (contexts[line] ??= []).push(testId);
+      } else missing.add(line);
+    }
+  }
+  for (const l of executed) missing.delete(l);
+  const sort = (s) => [...s].sort((a, b) => a - b);
+  const json = { meta: { format: 2, generator: 'pickxit coverage-teardown' }, files: {
+    [FILE]: { executed_lines: sort(executed), missing_lines: sort(missing), contexts } } };
+  writeFileSync(join(ROOT, 'coverage', 'coverage.json'), JSON.stringify(json));
+}
+
 function writeReports(hits) {
   const lines = [...hits.entries()].sort((a, b) => a[0] - b[0]);
   const covered = lines.filter(([, c]) => c > 0).length;
@@ -71,8 +91,8 @@ ${lines.map(([l, c]) => `      <line number="${l}" hits="${c}"/>`).join('\n')}
 export default async function globalTeardown() {
   if (!existsSync(RAW_DIR)) return;
   const html = readFileSync(join(ROOT, FILE), 'utf8');
-  const entries = readdirSync(RAW_DIR).flatMap((f) =>
-    JSON.parse(readFileSync(join(RAW_DIR, f), 'utf8')));
-  writeReports(lineHits(html, entries));
+  const runs = readdirSync(RAW_DIR).map((f) => JSON.parse(readFileSync(join(RAW_DIR, f), 'utf8')));
+  writeReports(lineHits(html, runs.flatMap((r) => r.entries)));
+  writeContexts(runs.map((r) => [r.testId, lineHits(html, r.entries)]));
   rmSync(RAW_DIR, { recursive: true, force: true });
 }

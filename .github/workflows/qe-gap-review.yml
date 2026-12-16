@@ -30,7 +30,7 @@ jobs:
       - uses: tanu7674/qe-agent-suite@main
         with:
           anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
-          coverage: coverage/lcov.info
+          coverage: coverage/coverage.json
           setup-cmd: npm ci
           budget-usd: "3"
           companion-branch: "true"

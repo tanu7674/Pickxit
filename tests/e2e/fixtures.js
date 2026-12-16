@@ -9,7 +9,7 @@ import { test as base, expect } from '@playwright/test';
 export const RAW_DIR = join(import.meta.dirname, '..', '..', 'coverage', 'raw');
 
 export const test = base.extend({
-  page: async ({ page, browserName }, use) => {
+  page: async ({ page, browserName }, use, testInfo) => {
     await page.route(/googletagmanager|google-analytics|formspree|workers\.dev/, (r) =>
       r.fulfill({ status: 204, body: '' }));
     const collect = browserName === 'chromium';
@@ -19,7 +19,8 @@ export const test = base.extend({
       const entries = (await page.coverage.stopJSCoverage())
         .filter((e) => e.url.startsWith('http://localhost'));
       mkdirSync(RAW_DIR, { recursive: true });
-      writeFileSync(join(RAW_DIR, `${randomUUID()}.json`), JSON.stringify(entries));
+      const testId = `${testInfo.file.slice(testInfo.file.lastIndexOf('tests/'))}::${testInfo.title}`;
+      writeFileSync(join(RAW_DIR, `${randomUUID()}.json`), JSON.stringify({ testId, entries }));
     }
   },
 });
