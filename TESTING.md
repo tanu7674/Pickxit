@@ -22,3 +22,13 @@ npm run test:e2e                    # Playwright, serves the folder on :4173
 
 Known bug, kept as a failing-by-design test (`it.fails`): US 2×2 in specs are stored
 as 51 mm, but 2 in is 50.8 mm, so the 4×6 in print sheet fits 2 photos instead of 6.
+
+## Reviewing a PR for test gaps with Claude Code
+
+This repo ships the `pr-test-gap-reviewer` skill in `.claude/skills/`. In Claude Code,
+open this folder and ask:
+
+> Review PR #2 for test gaps
+
+This runs on your Claude plan with no API key. It reports which tests exercise the change
+and what is untested, then drafts tests and verifies them against the base commit.
