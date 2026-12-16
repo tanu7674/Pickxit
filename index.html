@@ -1494,10 +1494,10 @@ function selectCustom(){
   checkCanConvert();
 }
 
-/* Accepts "35", "35mm", "3.5cm" or "2in". Empty means the 20 mm default. */
+/* Accepts "35", "35mm", "3.5cm", "3,5cm" or "2in". Empty means the 20 mm default. */
 const CUSTOM_MIN_MM=10,CUSTOM_MAX_MM=100;
 function parseCustomSize(raw){
-  const txt=String(raw||'').trim().toLowerCase();
+  const txt=String(raw||'').trim().toLowerCase().replace(/^(\d+),(\d+)/,'$1.$2');
   if(!txt)return{mm:20};
   const m=txt.match(/^(\d+(?:\.\d+)?)\s*(mm|cm|in|")?$/);
   if(!m)return{error:`"${raw}" is not a size. Use a number like 35, 3.5cm or 2in.`};
