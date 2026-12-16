@@ -23,7 +23,7 @@ function enterCustom(w, h) {
 describe('parseCustomSize units', () => {
   it.each([
     ['35', 35], ['35mm', 35], ['35 mm', 35], ['3.5cm', 35], ['2in', 50.8], ['2"', 50.8],
-    [' 45MM ', 45],
+    [' 45MM ', 45], ['3,5cm', 35], ['50,8', 50.8],
   ])('reads %j as %d mm', (raw, mm) => {
     expect(parse(raw)).toEqual({ mm });
   });
@@ -33,7 +33,7 @@ describe('parseCustomSize units', () => {
     expect(parse('   ')).toEqual({ mm: 20 });
   });
 
-  it.each(['abc', '35px', '-5', '3,5', '1e2'])('rejects %j as not a size', (raw) => {
+  it.each(['abc', '35px', '-5', '3,5,1', '1e2', ',5'])('rejects %j as not a size', (raw) => {
     expect(parse(raw).error).toContain('is not a size');
   });
 });
