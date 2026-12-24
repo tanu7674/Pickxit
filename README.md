@@ -22,7 +22,7 @@ Then open http://localhost:8000. On a Mac, use `python3`.
 | `models/face-mesh/` | Google's face-finding model, served from this site |
 | `india-passport-photo/`, `oci-photo/`, … | Guide pages |
 | `assets/page.css` | Styles for the guide, privacy and terms pages |
-| `assets/fonts/` | Shrikhand (headings) and Hind (text), served from this site |
+| `assets/fonts/` | Instrument Sans, and Hind for Hindi, served from this site |
 
 ## Common changes
 

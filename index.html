@@ -13,9 +13,9 @@
 <meta property="og:url" content="https://pikxit.com/">
 <meta property="og:image" content="https://pikxit.com/assets/social.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/shrikhand-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Google Analytics: live site only, so local testing isn't counted -->
 <script>
   if(/(^|\.)pikxit\.com$/.test(location.hostname)){
@@ -25,261 +25,248 @@
   }
 </script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://pikxit.com/#org", "name": "PikXit", "url": "https://pikxit.com/", "logo": "https://pikxit.com/assets/apple-touch-icon.png"}, {"@type": "WebSite", "@id": "https://pikxit.com/#site", "name": "PikXit", "url": "https://pikxit.com/", "publisher": {"@id": "https://pikxit.com/#org"}}, {"@type": "WebApplication", "name": "PikXit", "url": "https://pikxit.com/", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Crops, resizes and checks a photo for passports, visas and ID documents in the browser."}]}</script>
-<style>
+<style>@font-face{font-family:Hind;font-weight:400;src:url(assets/fonts/hind-devanagari-400-normal.woff2) format('woff2');font-display:swap;unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF;}
+@font-face{font-family:Hind;font-weight:600 700;src:url(assets/fonts/hind-devanagari-600-normal.woff2) format('woff2');font-display:swap;unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF;}
+
 /* ── BASE ── */
-@font-face{font-family:Shrikhand;src:url(/assets/fonts/shrikhand-latin-400-normal.woff2) format('woff2');font-display:swap;}
-@font-face{font-family:Hind;font-weight:400;src:url(/assets/fonts/hind-latin-400-normal.woff2) format('woff2');font-display:swap;}
-@font-face{font-family:Hind;font-weight:600 700;src:url(/assets/fonts/hind-latin-600-normal.woff2) format('woff2');font-display:swap;}
-@font-face{font-family:Hind;font-weight:400;src:url(/assets/fonts/hind-devanagari-400-normal.woff2) format('woff2');font-display:swap;unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF;}
-@font-face{font-family:Hind;font-weight:600 700;src:url(/assets/fonts/hind-devanagari-600-normal.woff2) format('woff2');font-display:swap;unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF;}
+@font-face{font-family:'Instrument Sans';font-weight:400 700;src:url(assets/fonts/instrument-sans.woff2) format('woff2');font-display:swap;}
 :root{
-  --ink:#17255a;      /* text, booth */
-  --rani:#c2185b;     /* curtain */
-  --rani-deep:#8f0f42;
-  --marigold:#ffb31a; /* actions */
-  --sky:#cfe3ff;      /* studio wall */
-  --floor:#9fc3f5;
-  --soft:#47557f;     /* secondary text */
-  --line:#d5ddf0;
-  --ok:#13663c;--warn:#a13c00;
+  --navy:#0f2147;   /* text, header band */
+  --teal:#0a7a72;   /* actions, links */
+  --teal-dark:#07625c;
+  --mist:#eef3f5;   /* quiet panels */
+  --line:#d5dfe5;
+  --soft:#4a5a72;   /* secondary text */
+  --ok:#0a7a4b;--warn:#a8410b;
 }
 *{box-sizing:border-box;margin:0;padding:0;}
 [hidden]{display:none!important;}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
-body{font:400 17px/1.55 Hind,system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:hidden;}
-h1,h2.big{font-family:Shrikhand,Hind,serif;font-weight:400;line-height:1.08;text-wrap:balance;}
-h2.big{font-size:clamp(30px,4.2vw,46px);}
-a{color:var(--ink);text-underline-offset:3px;}
+body{font:400 16px/1.6 'Instrument Sans',Hind,system-ui,sans-serif;color:var(--navy);background:#fff;overflow-x:hidden;}
+h1,h2,h3{line-height:1.15;letter-spacing:-.022em;font-weight:650;text-wrap:balance;}
+a{color:var(--teal);text-underline-offset:3px;}
 button,select,input,textarea{font:inherit;color:inherit;}
-:focus-visible{outline:3px solid var(--rani);outline-offset:3px;}
+:focus-visible{outline:3px solid #5fb8b1;outline-offset:2px;}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
-.wrap{width:min(1140px,100% - 40px);margin-inline:auto;}
+.wrap{width:min(1160px,100% - 48px);margin-inline:auto;}
+.nav{background:#fff;border-bottom:1px solid var(--line);}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;}
+.nav-logo-img{height:34px;width:auto;display:block;}
+.nav-links{display:flex;align-items:center;gap:30px;font-weight:500;font-size:15.5px;}
+.nav-links a{color:var(--navy);text-decoration:none;}
+.nav-links a:hover{color:var(--teal);}
+.site-footer{background:var(--navy);color:#c3cfe0;padding:52px 0 40px;font-size:15px;}
+.site-footer .wrap{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:36px;}
+.site-footer strong{display:block;color:#fff;margin-bottom:10px;}
+.site-footer a{display:block;color:#c3cfe0;text-decoration:none;padding:4px 0;}
+.site-footer a:hover{color:#fff;text-decoration:underline;}
+.site-footer p{max-width:27em;}
+@media(max-width:900px){.site-footer .wrap{grid-template-columns:1fr 1fr;}.site-footer .wrap>div:first-child{grid-column:1/-1;}}
+@media(max-width:600px){.wrap{width:calc(100% - 32px);}.nav .wrap{height:60px;}.nav-logo-img{height:30px;}.nav-links{gap:18px;}.nav-links .wide{display:none;}}
 
-/* ── NAV ── */
-.nav{background:#fff;}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;}
-.nav-logo-img{height:44px;width:auto;display:block;}
-.nav-links{display:flex;gap:26px;}
-.nav-links a{text-decoration:none;font-weight:600;padding:8px 0;}
-.nav-links a:hover{text-decoration:underline;}
+/* ── TOP ── */
+.top{background:var(--navy);color:#fff;padding:60px 0 210px;}
+.top .wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:20px 72px;align-items:end;}
+h1{font-size:clamp(34px,4.6vw,56px);line-height:1.06;letter-spacing:-.032em;}
+.lead{font-size:18px;line-height:1.55;color:#c9d5e6;max-width:33em;}
 
-/* ── STUDIO: the tool ── */
-.studio{background:linear-gradient(var(--sky) 0 calc(100% - 74px),var(--floor) calc(100% - 74px));padding:52px 0 34px;}
-.studio-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:64px;align-items:end;}
-.controls{align-self:start;padding-bottom:86px;}
-h1{font-size:clamp(38px,5.3vw,64px);margin-bottom:16px;}
-.lead{font-size:19px;line-height:1.5;max-width:31em;margin-bottom:28px;}
-.pick-row{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;margin-bottom:14px;}
+/* ── TOOL ── */
+.tool{margin-top:-164px;scroll-margin-top:20px;}
+.panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);background:#fff;border-radius:16px;box-shadow:0 0 0 1px rgba(15,33,71,.08),0 24px 60px -20px rgba(15,33,71,.35);overflow:hidden;}
+.controls{padding:34px 36px 36px;}
+.pick-row{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;margin-bottom:18px;}
+.pick-row.three{grid-template-columns:1fr 1fr 1fr;}
 .pick-row>div{min-width:0;}
-label.field{display:block;font-weight:600;margin-bottom:5px;}
-select,input[type=number]{width:100%;height:52px;padding:2px 14px 0;font-size:17px;border:2px solid var(--ink);border-radius:8px;background:#fff;}
-select{appearance:none;-webkit-appearance:none;padding-right:36px;text-overflow:ellipsis;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%2317255a' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2 2 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 13px center;}
-.spec-box{font-size:15.5px;line-height:1.5;margin-bottom:22px;overflow-wrap:anywhere;}
-.upload-zone{position:relative;display:flex;align-items:center;gap:18px;padding:18px 24px;border-radius:12px;background:var(--marigold);box-shadow:0 6px 0 #d18a00;transition:transform .12s,box-shadow .12s;}
-.upload-zone:hover{background:#ffbe3d;}
-.upload-zone:active,.upload-zone.drag-over{transform:translateY(4px);box-shadow:0 2px 0 #d18a00;}
-.upload-zone:focus-within{outline:3px solid var(--rani);outline-offset:4px;}
+label.field{display:block;font-weight:600;font-size:14.5px;margin-bottom:6px;}
+select,input[type=number]{width:100%;height:48px;padding:0 14px;font-size:16px;border:1px solid #aebcc8;border-radius:8px;background:#fff;}
+select:hover,input[type=number]:hover{border-color:var(--navy);}
+select{appearance:none;-webkit-appearance:none;padding-right:36px;text-overflow:ellipsis;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%230f2147' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1.5 1.5 4.5 4.5 4.5-4.5'/%3E%3C/svg%3E") no-repeat right 14px center;}
+.spec-box{font-size:15px;line-height:1.5;color:var(--soft);margin-bottom:24px;overflow-wrap:anywhere;}
+.spec-box dl{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0 30px;margin-bottom:12px;}
+.spec-box dt{font-size:14px;}
+.spec-box dd{font-weight:600;font-size:17px;color:var(--navy);font-variant-numeric:tabular-nums;}
+.upload-zone{position:relative;display:grid;justify-items:center;text-align:center;padding:26px 20px 24px;border:1.5px dashed #8fa3b3;border-radius:12px;background:#f7fafb;transition:border-color .15s,background .15s;}
+.upload-zone:hover,.upload-zone.drag-over{border-color:var(--teal);background:#eaf5f4;}
+.upload-zone:focus-within{outline:3px solid #5fb8b1;outline-offset:2px;}
 .upload-zone input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;}
-.upload-zone svg{flex:none;width:52px;height:44px;}
-.upload-zone strong{display:block;font-size:22px;line-height:1.25;}
-.upload-zone span{font-size:15px;line-height:1.35;display:block;}
-.status{display:none;gap:12px;align-items:center;margin-top:20px;padding:13px 16px;border-radius:8px;background:#fff;font-weight:600;font-size:16px;line-height:1.4;}
+.upload-zone strong{display:inline-flex;align-items:center;gap:10px;background:var(--teal);color:#fff;font-weight:600;font-size:17px;padding:12px 24px;border-radius:8px;}
+.upload-zone:hover strong{background:var(--teal-dark);}
+.upload-zone span{font-size:14.5px;color:var(--soft);margin-top:12px;}
+.private-note{display:flex;gap:9px;align-items:flex-start;font-size:14.5px;line-height:1.45;color:var(--soft);margin-top:16px;}
+.private-note svg{flex:none;margin-top:1px;}
+.status{display:none;gap:12px;align-items:center;margin-top:16px;padding:12px 14px;border-radius:8px;background:var(--mist);font-size:15px;line-height:1.45;font-weight:500;}
 .status.visible{display:flex;}
-.status.error{color:var(--warn);}
-.spinner{flex:none;width:18px;height:18px;border:3px solid var(--line);border-top-color:var(--rani);border-radius:50%;animation:spin .8s linear infinite;}
+.status.error{background:#fdf1ea;color:var(--warn);}
+.spinner{flex:none;width:18px;height:18px;border:2.5px solid #c2d3d9;border-top-color:var(--teal);border-radius:50%;animation:spin .8s linear infinite;}
 @keyframes spin{to{transform:rotate(1turn);}}
 
-/* ── BOOTH ── */
-.booth{scroll-margin-top:16px;width:100%;max-width:470px;justify-self:end;background:var(--ink);border-radius:26px 26px 6px 6px;padding:18px 20px 20px;}
-.booth-sign{display:grid;place-items:center;min-height:64px;padding:10px 16px 6px;margin-bottom:16px;border-radius:12px;background:var(--marigold);font:400 25px/1.1 Shrikhand,Hind,serif;text-align:center;}
-.stage{position:relative;height:400px;overflow:hidden;background:#eaf1ff;border-radius:4px;container-type:inline-size;}
-.stage::before{content:'';position:absolute;inset:auto 0 0;height:34px;background:#c9d8f3;}
-.sitter{position:absolute;left:50%;bottom:0;width:250px;transform:translateX(-50%);}
-.curtain{position:absolute;top:0;height:292px;width:51%;z-index:2;transition:width .75s cubic-bezier(.6,0,.2,1),background-size .75s;
-  background:linear-gradient(transparent calc(100% - 20px),var(--marigold) calc(100% - 20px) calc(100% - 13px),transparent calc(100% - 13px)),
-  linear-gradient(90deg,var(--rani-deep),#dc2f74 34%,var(--rani) 62%,var(--rani-deep)) 0 0/12.5% 100%;background-size:auto,12.5% 100%;}
-.curtain.l{left:0;}.curtain.r{right:0;}
-.rail{position:absolute;inset:0 0 auto;height:9px;background:#b9c6e6;z-index:3;}
-.booth.open .curtain{width:7%;background-size:auto,34% 100%;}
-.booth.open .sitter{opacity:0;}
-.booth .photo-frame{visibility:hidden;}
-.booth.open .photo-frame{visibility:visible;}
-.booth.open .flash{animation:flash .7s .35s both;}
-.flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:1;pointer-events:none;}
-@keyframes flash{0%{opacity:0;}12%{opacity:1;}100%{opacity:0;}}
-.photo-stage{position:absolute;inset:0 0 14px;display:grid;place-items:center;}
-.photo-frame{position:relative;transform:translateX(-16px);background:#fff;padding:7px;box-shadow:0 8px 18px rgba(23,37,90,.28);}
-.photo-frame img{display:block;max-height:316px;max-width:calc(100cqw - 136px);}
-.guides-layer{position:absolute;inset:7px;}
-.guide{position:absolute;left:0;right:-15px;border-top:2px dashed var(--rani);}
-.guide span{position:absolute;left:100%;top:-10px;padding-left:6px;font-size:14px;line-height:1.2;font-weight:600;color:var(--rani-deep);white-space:nowrap;}
-.slot{margin-top:18px;min-height:58px;display:grid;align-items:center;text-align:center;color:#fff;}
-.btn{display:block;width:100%;min-height:56px;padding:12px 20px 9px;border:0;border-radius:10px;background:var(--marigold);color:var(--ink);font-weight:600;font-size:19px;cursor:pointer;box-shadow:0 5px 0 #d18a00;transition:transform .12s,box-shadow .12s;}
-.btn:hover{background:#ffbe3d;}
-.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #d18a00;}
-.btn:disabled{opacity:.55;cursor:default;}
-.photo-meta{text-wrap:balance;margin-top:12px;font-size:14.5px;line-height:1.4;color:#d7e2ff;}
+/* ── STAGE: the photo with its measurements ── */
+.output{background:var(--mist);border-left:1px solid var(--line);display:flex;flex-direction:column;padding:30px 30px 32px;scroll-margin-top:12px;}
+.output-title{font-size:18px;letter-spacing:-.01em;}
+.stage{flex:1;min-height:390px;display:grid;place-items:center;}
+.frame{position:relative;background:#fff;box-shadow:0 0 0 1px #b9c7d1,0 10px 24px -8px rgba(15,33,71,.3);transition:width .3s,height .3s;}
+.frame>svg,.frame>img{display:block;width:100%;height:100%;}
+.dim{position:absolute;font-size:14px;line-height:1.25;font-weight:600;font-variant-numeric:tabular-nums;color:var(--navy);}
+.dim::before{content:'';position:absolute;}
+.dim-w{left:0;right:0;top:-26px;height:12px;text-align:center;}
+.dim-w::before{inset:5px 0;border-top:1px solid var(--navy);box-shadow:none;}
+.dim-w,.dim-w::after{border-inline:1px solid var(--navy);}
+.dim-w span{position:relative;top:-3px;background:var(--mist);padding:0 9px;}
+.dim-h{top:0;bottom:0;left:-26px;width:12px;border-block:1px solid var(--navy);}
+.dim-h::before{inset:0 5px;border-left:1px solid var(--navy);}
+.dim-h span{position:absolute;right:-2px;top:50%;transform:translateY(-50%) rotate(180deg);background:var(--mist);padding:8px 0;white-space:nowrap;writing-mode:vertical-rl;}
+.dim-head{left:100%;margin-left:12px;width:12px;border-block:2px solid var(--teal);color:var(--teal-dark);}
+.dim-head::before{inset:0 5px;border-left:2px solid var(--teal);}
+.dim-head span{position:absolute;left:20px;top:50%;transform:translateY(-50%);white-space:nowrap;}
+.dim-head.bad{color:var(--warn);border-color:var(--warn);}
+.dim-head.bad::before{border-color:var(--warn);}
+.btn{display:block;width:100%;min-height:50px;padding:12px 22px;border:0;border-radius:8px;background:var(--teal);color:#fff;font-weight:600;font-size:17px;cursor:pointer;}
+.btn:hover{background:var(--teal-dark);}
+.btn:disabled{opacity:.5;cursor:default;}
+.btn.second{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--navy);}
+.btn.second:hover{background:var(--mist);}
+.photo-meta{text-align:center;margin-top:12px;font-size:14.5px;line-height:1.45;color:var(--soft);text-wrap:balance;}
+#slotHint{text-align:center;font-size:15px;line-height:1.5;color:var(--soft);}
 
 /* ── RESULT ── */
-.result{padding:52px 0 20px;}
-.result .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px 64px;}
-.result h2{font-size:27px;line-height:1.2;margin-bottom:16px;}
-.checks{list-style:none;display:grid;gap:10px;}
-.checks li{display:flex;gap:12px;line-height:1.4;}
-.checks li>span:first-child{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:700;color:#fff;background:var(--ok);}
-.checks li.bad{font-weight:600;color:var(--warn);}
+.result{grid-column:1/-1;border-top:1px solid var(--line);padding:36px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px 56px;}
+.result h2{font-size:22px;margin-bottom:18px;}
+.checks{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px 28px;font-size:15px;}
+.checks li{display:flex;gap:10px;line-height:1.45;}
+.checks li>span:first-child{flex:none;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff;background:var(--ok);}
+.checks li.bad{grid-column:1/-1;font-weight:600;color:var(--warn);}
 .checks li.bad>span:first-child{background:var(--warn);}
-.small-note{font-size:15px;line-height:1.45;color:var(--soft);margin-top:14px;}
-.sheet-preview img{display:block;width:100%;max-width:400px;border:1px solid var(--line);margin-bottom:18px;}
-.sheet-preview .btn{max-width:400px;}
-.adjust{margin-top:26px;border-top:2px solid var(--ink);padding-top:14px;}
-.adjust summary{cursor:pointer;font-weight:600;font-size:18px;}
-.adjust label{display:block;margin-top:12px;}
-.adjust input{width:100%;height:30px;accent-color:var(--rani);}
-.text-btn{background:none;border:0;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:14px 0 6px;}
+.small-note{font-size:14.5px;line-height:1.5;color:var(--soft);margin-top:16px;}
+.sheet-preview img{display:block;width:100%;max-width:360px;box-shadow:0 0 0 1px var(--line);margin-bottom:16px;}
+.sheet-preview .btn{max-width:360px;}
+.adjust{margin-top:22px;border:1px solid var(--line);border-radius:10px;padding:14px 18px;}
+.adjust summary{cursor:pointer;font-weight:600;}
+.adjust label{display:block;margin-top:12px;font-size:15px;}
+.adjust input{width:100%;height:28px;accent-color:var(--teal);}
+.text-btn{background:none;border:0;color:var(--teal);font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:14px 0 4px;}
 
-/* ── POSES ── */
-.poses{padding:72px 0 76px;}
-.poses .intro,.guides .intro{max-width:36em;margin:10px 0 30px;color:var(--soft);}
-.strip{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:18px;}
-.strip svg{display:block;width:100%;height:auto;margin-bottom:12px;}
-.strip strong{display:flex;gap:8px;align-items:center;font-size:18px;line-height:1.3;}
-.strip strong i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 13px/1 Hind,sans-serif;color:#fff;background:var(--warn);}
-.strip .good strong i{background:var(--ok);}
-.strip p{font-size:15.5px;line-height:1.45;color:var(--soft);margin-top:4px;}
+/* ── SECTIONS ── */
+.section{padding:88px 0;}
+.section.quiet{background:var(--mist);}
+.section h2{font-size:clamp(27px,3.2vw,38px);max-width:20em;}
+.intro{font-size:17.5px;color:var(--soft);max-width:38em;margin:14px 0 40px;}
+.split{display:grid;grid-template-columns:1fr 1.5fr;gap:32px 72px;}
+.split .intro{margin-bottom:0;}
+.checklist{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;}
+.checklist div{border-top:1px solid #c3d0d8;padding:16px 0 20px;}
+.checklist dt{font-weight:600;font-size:17px;}
+.checklist dd{color:var(--soft);font-size:15.5px;line-height:1.5;margin-top:3px;}
+.poses{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
+.poses svg{display:block;width:100%;height:auto;box-shadow:0 0 0 1px var(--line);margin-bottom:14px;}
+.poses strong{display:flex;gap:8px;align-items:center;font-size:17px;}
+.poses i{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font:700 12px/1 'Instrument Sans',sans-serif;color:#fff;background:var(--warn);}
+.poses .good i{background:var(--ok);}
+.poses p{font-size:15.5px;line-height:1.5;color:var(--soft);margin-top:4px;}
+.sizes{width:100%;border-collapse:collapse;}
+.sizes th,.sizes td{text-align:left;padding:14px 18px 14px 0;border-bottom:1px solid var(--line);vertical-align:middle;}
+.sizes thead th{font-size:14.5px;font-weight:500;color:var(--soft);padding-top:0;}
+.sizes tbody th{font-weight:600;font-size:17px;}
+.sizes td{color:var(--soft);font-variant-numeric:tabular-nums;}
+.sizes svg{display:block;height:64px;width:64px;}
+.sizes td:first-child{width:92px;}
+.more{list-style:none;display:flex;flex-wrap:wrap;gap:10px 32px;margin-top:30px;font-weight:600;}
+.faq-list{border-top:1px solid #c3d0d8;}
+.faq-list details{border-bottom:1px solid #c3d0d8;}
+.faq-list summary{cursor:pointer;font-weight:600;font-size:17px;line-height:1.4;padding:17px 30px 17px 0;list-style:none;position:relative;}
+.faq-list summary::-webkit-details-marker{display:none;}
+.faq-list summary::after{content:'';position:absolute;right:6px;top:23px;width:8px;height:8px;border:solid var(--navy);border-width:0 2px 2px 0;transform:rotate(45deg);}
+.faq-list details[open] summary::after{transform:translateY(4px) rotate(225deg);}
+.faq-list p{padding:0 40px 20px 0;color:var(--soft);}
 
-/* ── PRIVACY ── */
-.private{background:var(--rani);color:#fff;padding:64px 0;}
-.private .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:28px 64px;align-items:center;}
-.private ul{list-style:none;display:grid;gap:14px;font-size:18px;line-height:1.45;}
-.private a{color:#fff;}
-
-/* ── GUIDES ── */
-.guides{padding:72px 0;}
-.guide-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;}
-.guide-grid a{display:block;text-decoration:none;}
-.guide-grid svg{display:block;width:100%;height:auto;border-radius:10px;margin-bottom:12px;}
-.guide-grid strong{display:block;font-size:18px;line-height:1.3;}
-.guide-grid a:hover strong{text-decoration:underline;}
-.guide-grid span{font-size:15.5px;line-height:1.4;color:var(--soft);display:block;}
-
-/* ── QUESTIONS ── */
-.faq{padding:0 0 76px;}
-.faq-list{columns:2;column-gap:64px;margin-top:22px;}
-.faq details{break-inside:avoid;border-bottom:2px solid var(--line);}
-.faq summary{cursor:pointer;font-weight:600;font-size:18px;line-height:1.35;padding:15px 0 13px;}
-.faq p{padding:0 0 16px;color:var(--soft);}
-
-/* ── FEEDBACK ── */
-.feedback{background:var(--sky);padding:56px 0;}
+/* ── FEEDBACK AND CHAT ── */
 .feedback form{max-width:560px;}
-.feedback fieldset{border:0;display:flex;gap:18px;margin:16px 0;}
-.feedback input[type=email],.feedback textarea{width:100%;padding:11px 14px;border:2px solid var(--ink);border-radius:8px;margin-bottom:12px;background:#fff;}
-
-/* ── FOOTER ── */
-.site-footer{background:var(--ink);color:#fff;padding:34px 0 38px;font-size:16px;}
-.site-footer .wrap{display:flex;flex-wrap:wrap;gap:14px 40px;justify-content:space-between;}
-.site-footer a{color:#fff;margin-right:22px;}
-.site-footer p:first-child{max-width:34em;}
-
-/* ── CHAT ── */
-.chat-launcher{position:fixed;right:20px;bottom:20px;z-index:50;padding:12px 22px 9px;border:0;border-radius:10px;background:var(--rani);color:#fff;font-weight:600;cursor:pointer;}
-.chat-panel{position:fixed;right:20px;bottom:80px;z-index:50;width:min(360px,100vw - 40px);height:min(480px,100vh - 120px);display:none;flex-direction:column;background:#fff;border:2px solid var(--ink);border-radius:12px;overflow:hidden;}
+.feedback fieldset{border:0;display:flex;gap:18px;margin:18px 0;}
+.feedback input[type=email],.feedback textarea{width:100%;padding:11px 14px;border:1px solid #aebcc8;border-radius:8px;margin-bottom:12px;background:#fff;}
+.chat-launcher{position:fixed;right:20px;bottom:20px;z-index:50;padding:12px 22px;border:0;border-radius:8px;background:var(--navy);color:#fff;font-weight:600;cursor:pointer;}
+.chat-panel{position:fixed;right:20px;bottom:80px;z-index:50;width:min(360px,100vw - 40px);height:min(480px,100vh - 120px);display:none;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 20px 50px -16px rgba(15,33,71,.4);}
 .chat-panel.open{display:flex;}
-.chat-header{background:var(--ink);color:#fff;padding:12px 16px;font-weight:600;}
+.chat-header{background:var(--navy);color:#fff;padding:13px 16px;font-weight:600;}
 .chat-messages{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;}
-.chat-msg{max-width:85%;padding:9px 13px;border-radius:10px;background:#e8f0ff;font-size:16px;line-height:1.45;align-self:flex-start;}
-.chat-msg.user{align-self:flex-end;background:var(--ink);color:#fff;}
-.chat-form{display:flex;gap:8px;padding:12px;border-top:2px solid var(--line);}
-.chat-form input{flex:1;min-width:0;padding:8px 12px;border:2px solid var(--ink);border-radius:8px;}
-.chat-form button{border:0;border-radius:8px;padding:4px 16px 0;background:var(--marigold);font-weight:600;}
+.chat-msg{max-width:85%;padding:9px 13px;border-radius:10px;background:var(--mist);font-size:15px;line-height:1.45;align-self:flex-start;}
+.chat-msg.user{align-self:flex-end;background:var(--teal);color:#fff;}
+.chat-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);}
+.chat-form input{flex:1;min-width:0;padding:9px 12px;border:1px solid #aebcc8;border-radius:8px;}
+.chat-form button{border:0;border-radius:8px;padding:0 16px;background:var(--teal);color:#fff;font-weight:600;}
 
-/* ── SMALLER SCREENS ── */
-@media(max-width:940px){
-  .studio{padding:32px 0 26px;}
-  .studio-grid{grid-template-columns:minmax(0,1fr);gap:34px;}
-  .controls{padding-bottom:0;}
-  .booth{justify-self:center;}
-  .result .wrap,.private .wrap{grid-template-columns:minmax(0,1fr);}
-  .strip,.guide-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(200px,52vw);overflow-x:auto;scroll-snap-type:x proximity;margin-inline:-20px;padding:4px 20px 14px;scroll-padding:20px;}
-  .strip>*,.guide-grid>*{scroll-snap-align:start;}
-  .faq-list{columns:1;}
-  .poses,.guides{padding:52px 0;}
+@media(max-width:900px){
+  .top{padding:40px 0 190px;}
+  .top .wrap,.panel,.result,.split{grid-template-columns:minmax(0,1fr);}
+  .output{border-left:0;border-top:1px solid var(--line);}
+  .section{padding:60px 0;}
+  .poses{grid-template-columns:1fr 1fr;}
 }
-@media(max-width:560px){
-  .nav .wrap{height:64px;}.nav-logo-img{height:38px;}.nav-links a:first-child{display:none;}
-  .lead{font-size:17.5px;margin-bottom:22px;}
-  .pick-row{gap:10px;}select{padding-left:11px;padding-right:30px;background-position:right 10px center;}
-  .upload-zone{padding:15px 18px;gap:14px;}
-  .booth{padding:14px 14px 18px;}.booth-sign{font-size:22px;min-height:56px;margin-bottom:14px;}
-  .stage{height:350px;}.curtain{height:246px;}.sitter{width:225px;}.photo-frame img{max-height:286px;}
+@media(max-width:600px){
+  .lead{font-size:17px;}
+  .controls{padding:22px 18px 24px;}.output{padding:22px 16px 24px;}.result{padding:26px 18px;}
+  .stage{min-height:310px;}
+  select{padding-left:12px;padding-right:30px;background-position:right 11px center;}
+  .spec-box dl{gap:0 20px;}.spec-box dd{font-size:15.5px;}
+  .checks,.checklist{grid-template-columns:1fr;}
+  .poses{gap:22px 16px;}
+  .sizes thead,.sizes .opt{display:none;}.sizes td:first-child{width:78px;}
 }
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important;scroll-behavior:auto!important;}}
-.pick-row.three{grid-template-columns:1fr 1fr 1fr;}
-.more{list-style:none;display:flex;flex-wrap:wrap;gap:12px 34px;margin-top:34px;font-weight:600;}
 </style>
 </head>
 <body>
 
 
 <header class="nav"><div class="wrap">
-  <a href="/"><img class="nav-logo-img" src="/assets/logo.svg" alt="PikXit" width="296" height="64"></a>
-  <nav class="nav-links" aria-label="Main"><a href="#poses">Good and bad photos</a><a href="#guides">Photo guides</a></nav>
+  <a href="/"><img class="nav-logo-img" src="assets/logo.svg" alt="PikXit" width="226" height="64"></a>
+  <nav class="nav-links" aria-label="Main"><a class="wide" href="#checks-info">What we check</a><a href="#guides">Photo sizes</a><a href="#faq">Help</a></nav>
 </div></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="bust" viewBox="-70 -12 140 172" overflow="visible"><path d="M-13 54h26v32c-6 9-20 9-26 0z" fill="#a9b7c4"/><ellipse cx="-25" cy="35" rx="4" ry="8" fill="#b4c1cd"/><ellipse cx="25" cy="35" rx="4" ry="8" fill="#b4c1cd"/><path d="M-25 22C-25 2-14-6 0-6S25 2 25 22c0 26-10 48-25 48S-25 48-25 22z" fill="#c6d1db"/><path d="M4-6c13 1 21 9 21 28 0 26-10 48-25 48 11-8 16-26 16-46C16 10 12 0 4-6z" fill="#b4c1cd"/><path d="M-28 30C-33 2-19-12 2-12c21 0 31 15 26 42-2-7-4-13-8-17C9 14-5 11-13 5c-5 6-12 14-15 25z" fill="#3b4c66"/><path d="M-70 160c0-46 12-60 57-76 5 8 21 8 26 0 45 16 57 30 57 76z" fill="#0f2147"/><path d="M-13 82L0 106 13 82l9 6-15 27H-7l-15-27z" fill="#fff"/></symbol></svg>
 
 <main>
+<section class="top"><div class="wrap">
+  <h1>Passport and visa photos, made to the official size</h1>
+  <p class="lead">Add a photo from your phone or computer. PikXit crops it to the published rules and shows what to fix before you submit. Free, with no signup.</p>
+</div></section>
+
 <!-- TOOL -->
-<section class="studio" id="workspace">
-  <div class="wrap studio-grid">
-    <div class="controls">
-      <h1>Passport photos without the photo shop</h1>
-      <p class="lead">Take one at home. PikXit crops it to size and shows you what could get it rejected, before you submit. It’s free, and your photo never leaves your device.</p>
-
-      <div class="pick-row">
-        <div><label class="field" for="country">Issuing country</label><select id="country"></select></div>
-        <div id="docGroup"><label class="field" for="docType">Document</label><select id="docType"></select></div>
-      </div>
-      <div class="pick-row three" id="customSizeGroup" hidden>
-        <div><label class="field" for="customW">Width (mm)</label><input type="number" id="customW" min="10" max="150" step="0.1" value="35" inputmode="decimal"></div>
-        <div><label class="field" for="customH">Height (mm)</label><input type="number" id="customH" min="10" max="150" step="0.1" value="45" inputmode="decimal"></div>
-        <div><label class="field" for="customKB">Max KB</label><input type="number" id="customKB" min="10" max="5000" placeholder="None" inputmode="numeric"></div>
-      </div>
-      <div class="spec-box" id="specBox" aria-live="polite"></div>
-
-      <div class="upload-zone" id="uploadZone">
-        <svg viewBox="0 0 52 44" aria-hidden="true"><path d="M17 9l4-6h12l4 6h9a5 5 0 0 1 5 5v23a5 5 0 0 1-5 5H6a5 5 0 0 1-5-5V14a5 5 0 0 1 5-5z" fill="#17255a"/><circle cx="26" cy="25" r="11" fill="#fff"/><circle cx="26" cy="25" r="6.5" fill="#c2185b"/></svg>
-        <div><strong id="uploadTitle">Add your photo</strong><span id="uploadHint">Choose a file or drop it here. JPG, PNG, WEBP or BMP</span></div>
-        <input type="file" id="fileInput" accept="image/*" aria-label="Add your photo: JPG, PNG, WEBP or BMP">
-      </div>
-      <div class="status" id="status" role="status"><div class="spinner" aria-hidden="true" hidden></div><span id="statusText"></span></div>
+<section class="tool" id="workspace" aria-label="Photo tool"><div class="wrap"><div class="panel">
+  <div class="controls">
+    <div class="pick-row">
+      <div><label class="field" for="country">Issuing country</label><select id="country"></select></div>
+      <div id="docGroup"><label class="field" for="docType">Document</label><select id="docType"></select></div>
     </div>
+    <div class="pick-row three" id="customSizeGroup" hidden>
+      <div><label class="field" for="customW">Width (mm)</label><input type="number" id="customW" min="10" max="150" step="0.1" value="35" inputmode="decimal"></div>
+      <div><label class="field" for="customH">Height (mm)</label><input type="number" id="customH" min="10" max="150" step="0.1" value="45" inputmode="decimal"></div>
+      <div><label class="field" for="customKB">Max KB</label><input type="number" id="customKB" min="10" max="5000" placeholder="None" inputmode="numeric"></div>
+    </div>
+    <div class="spec-box" id="specBox" aria-live="polite"></div>
+    <div class="upload-zone" id="uploadZone">
+      <strong id="uploadTitle">Choose a photo</strong>
+      <span id="uploadHint">or drop it here. JPG, PNG, WEBP or BMP</span>
+      <input type="file" id="fileInput" accept="image/*" aria-label="Choose a photo: JPG, PNG, WEBP or BMP">
+    </div>
+    <div class="status" id="status" role="status"><div class="spinner" aria-hidden="true" hidden></div><span id="statusText"></span></div>
+    <p class="private-note"><svg width="18" height="20" viewBox="0 0 18 20" fill="none" stroke="#0a7a72" stroke-width="1.7" aria-hidden="true"><rect x="2" y="8.5" width="14" height="10" rx="2"/><path d="M5 8.5V6a4 4 0 0 1 8 0v2.5"/></svg>Your photo stays on this device. It is never uploaded.</p>
+  </div>
 
-    <!-- The curtain opens when the photo is ready -->
-    <div class="booth" id="booth">
-      <div class="booth-sign" id="boothSign"></div>
-      <div class="stage">
-        <div class="rail"></div>
-        <svg class="sitter" viewBox="0 0 250 190" aria-hidden="true"><path d="M72 0h106v66H72z" fill="#0f7f86"/><rect x="70" y="58" width="110" height="15" rx="6" fill="#8a4b20"/><path d="M118 73h14v90h-14z" fill="#8a4b20"/><path d="M88 174q37-26 74 0" stroke="#8a4b20" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M80 44h42l-4 92H92z" fill="#17255a"/><path d="M128 44h42l-12 92h-26z" fill="#1f3278"/><path d="M95 134h20v20H95zM135 134h20v20h-20z" fill="#b5774c"/><path d="M72 172c0-12 14-13 23-22h21v22zM178 172c0-12-14-13-23-22h-21v22z" fill="#c2185b"/><path d="M71 172h46M133 172h46" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
-        <div class="photo-stage"><div class="photo-frame">
-          <img id="convertedImg" alt="Your cropped photo">
-          <div class="guides-layer" aria-hidden="true"><div class="guide" id="guideTop"><span>top</span></div><div class="guide" id="guideChin"><span>chin</span></div></div>
-        </div></div>
-        <div class="flash"></div><div class="curtain l"></div><div class="curtain r"></div>
-      </div>
-      <div class="slot">
-        <p id="slotHint">Your photo appears here</p>
-        <div id="slotReady" hidden>
-          <button type="button" class="btn" id="downloadBtn">Download photo</button>
-          <p class="photo-meta" id="convertedMeta"></p>
-        </div>
-      </div>
+  <div class="output" id="output">
+    <h2 class="output-title" id="outputTitle"></h2>
+    <div class="stage" id="stage"><div class="frame" id="frame">
+      <svg id="specimen" role="img" aria-label="Diagram of the photo size, with the head at the right height"></svg>
+      <img id="convertedImg" alt="Your cropped photo" hidden>
+      <div class="dim dim-w" id="dimW"><span></span></div>
+      <div class="dim dim-h" id="dimH"><span></span></div>
+      <div class="dim dim-head" id="dimHead"><span></span></div>
+    </div></div>
+    <p id="slotHint">Your photo will appear here, measured against the rules.</p>
+    <div id="slotReady" hidden>
+      <button type="button" class="btn" id="downloadBtn">Download photo</button>
+      <p class="photo-meta" id="convertedMeta"></p>
     </div>
   </div>
-</section>
 
-<!-- CHECKS AND PRINT SHEET -->
-<section class="result" id="result" aria-label="Your photo" hidden>
-  <div class="wrap">
+  <div class="result" id="result" hidden>
     <div>
       <h2 id="checksTitle">Photo checks</h2>
       <ul class="checks" id="checks"></ul>
@@ -296,44 +283,36 @@ select{appearance:none;-webkit-appearance:none;padding-right:36px;text-overflow:
     <div class="sheet-preview" id="sheetPreview">
       <h2>Print sheet, 4 × 6 inches</h2>
       <img id="sheetImg" alt="Print sheet preview">
-      <button type="button" class="btn" id="sheetBtn">Download print sheet</button>
+      <button type="button" class="btn second" id="sheetBtn">Download print sheet</button>
       <p class="small-note" id="sheetNote"></p>
     </div>
   </div>
-</section>
+</div></div></section>
 
-<!-- GOOD AND BAD PHOTOS -->
-<section class="poses" id="poses"><div class="wrap">
-  <h2 class="big">Get it right in one shot</h2>
+<section class="section" id="checks-info"><div class="wrap split">
+  <div><h2>See problems before the passport office does</h2><p class="intro">Upload errors rarely say what is wrong. PikXit measures your photo and tells you what to change. <a href="/passport-photo-rejected/">Why photos get rejected</a></p></div>
+  <dl class="checklist"><div><dt>Head size</dt><dd>Measured from chin to hair or skull, whichever your country uses.</dd></div><div><dt>Eye height</dt><dd>Checked for US photos, where the rules set it.</dd></div><div><dt>Head position</dt><dd>Level, centred and facing the camera.</dd></div><div><dt>Expression</dt><dd>Eyes open and mouth closed.</dd></div><div><dt>Background</dt><dd>Plain, and the right shade for your document.</dd></div><div><dt>Resolution</dt><dd>Enough pixels left after cropping.</dd></div><div><dt>File size</dt><dd>Kept under the upload limit where there is one.</dd></div><div><dt>One person</dt><dd>No one else in the picture.</dd></div></dl>
+</div></section>
+
+<section class="section quiet"><div class="wrap">
+  <h2>Taking the photo</h2>
   <p class="intro">Face a window in daylight, turn off beauty filters, and ask someone to take the photo from about 1.5 metres away.</p>
-  <ul class="strip"><li class="good"><svg viewBox="0 0 140 180" aria-hidden="true"><clipPath id="p1"><rect x="0" y="0" width="140" height="180"/></clipPath><g clip-path="url(#p1)"><rect x="0" y="0" width="140" height="180" fill="#f4f7ff"/><g transform="translate(70 36.8) scale(1.229)"><path d="M-33 24C-34-6-18-13 0-13S34-6 33 24l5 66c-14 10-62 10-76 0z" fill="#20160f"/><path d="M-66 150c0-46 28-63 66-63s66 17 66 63z" fill="#c2185b"/><path d="M-14 58h28v30c-8 11-20 11-28 0z" fill="#b5774c"/><g transform="rotate(0 0 70)"><ellipse cx="0" cy="38" rx="26" ry="32" fill="#c98a5e"/><path d="M-27 34c0-16 10-24 27-32 17 8 27 16 27 32 6-28-6-44-27-44s-33 16-27 44z" fill="#20160f"/><path d="M-15 29q5-3 10 0M5 29q5-3 10 0" stroke="#20160f" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="-10" cy="37" r="2.7" fill="#20160f"/><circle cx="10" cy="37" r="2.7" fill="#20160f"/><path d="M0 38v8" stroke="#b5774c" stroke-width="2.4" stroke-linecap="round"/><path d="M-7 55q7 2 14 0" stroke="#7b2d2d" stroke-width="2.4" stroke-linecap="round" fill="none"/></g></g></g></svg><strong><i aria-hidden="true">✓</i>Just right</strong><p>Straight face, plain wall, shoulders showing.</p></li><li class=""><svg viewBox="0 0 140 180" aria-hidden="true"><clipPath id="p2"><rect x="0" y="0" width="140" height="180"/></clipPath><g clip-path="url(#p2)"><rect x="0" y="0" width="140" height="180" fill="#f4f7ff"/><g transform="translate(70 21.5) scale(2.459)"><path d="M-66 150c0-46 28-63 66-63s66 17 66 63z" fill="#0f7f86"/><path d="M-14 58h28v30c-8 11-20 11-28 0z" fill="#7a4c31"/><g transform="rotate(0 0 70)"><ellipse cx="0" cy="20" rx="30" ry="32" fill="#20160f"/><ellipse cx="0" cy="38" rx="26" ry="32" fill="#8d5a3b"/><path d="M-26 42c0 20 10 31 26 31s26-11 26-31c-4 6-8 7-13 6-6-2-20-2-26 0-5 1-9 0-13-6z" fill="#20160f"/><path d="M-28 30c1-10 5-16 11-20 11 5 25 4 34-2 6 5 10 12 11 22 3-24-7-38-28-38s-31 14-28 38z" fill="#20160f"/><path d="M-15 29q5-3 10 0M5 29q5-3 10 0" stroke="#20160f" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="-10" cy="37" r="2.7" fill="#20160f"/><circle cx="10" cy="37" r="2.7" fill="#20160f"/><path d="M0 38v8" stroke="#7a4c31" stroke-width="2.4" stroke-linecap="round"/><path d="M-7 55q7 2 14 0" stroke="#7b2d2d" stroke-width="2.4" stroke-linecap="round" fill="none"/></g></g></g></svg><strong><i aria-hidden="true">×</i>Too close</strong><p>Step back. We need space around your hair to crop.</p></li><li class=""><svg viewBox="0 0 140 180" aria-hidden="true"><clipPath id="p3"><rect x="0" y="0" width="140" height="180"/></clipPath><g clip-path="url(#p3)"><rect x="0" y="0" width="140" height="180" fill="#f4f7ff"/><g transform="translate(70 41.1) scale(1.537)"><path d="M-66 150c0-46 28-63 66-63s66 17 66 63z" fill="#5b3fa0"/><path d="M-14 58h28v30c-8 11-20 11-28 0z" fill="#d69d76"/><g transform="rotate(13 0 70)"><ellipse cx="0" cy="20" rx="30" ry="32" fill="#20160f"/><ellipse cx="0" cy="38" rx="26" ry="32" fill="#e8b48f"/><path d="M-28 30c1-10 5-16 11-20 11 5 25 4 34-2 6 5 10 12 11 22 3-24-7-38-28-38s-31 14-28 38z" fill="#20160f"/><path d="M-15 29q5-3 10 0M5 29q5-3 10 0" stroke="#20160f" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="-10" cy="37" r="2.7" fill="#20160f"/><circle cx="10" cy="37" r="2.7" fill="#20160f"/><path d="M0 38v8" stroke="#d69d76" stroke-width="2.4" stroke-linecap="round"/><path d="M-7 55q7 2 14 0" stroke="#7b2d2d" stroke-width="2.4" stroke-linecap="round" fill="none"/></g></g></g></svg><strong><i aria-hidden="true">×</i>Head tilted</strong><p>Keep both eyes level with the camera.</p></li><li class=""><svg viewBox="0 0 140 180" aria-hidden="true"><clipPath id="p4"><rect x="0" y="0" width="140" height="180"/></clipPath><g clip-path="url(#p4)"><rect x="0" y="0" width="140" height="180" fill="#f4f7ff"/><g transform="translate(70 40.1) scale(1.580)"><path d="M-66 150c0-46 28-63 66-63s66 17 66 63z" fill="#ffb31a"/><path d="M-14 58h28v30c-8 11-20 11-28 0z" fill="#4e3021"/><g transform="rotate(0 0 70)"><circle cx="0" cy="0" r="12" fill="#20160f"/><circle cx="-14" cy="3" r="13" fill="#20160f"/><circle cx="14" cy="3" r="13" fill="#20160f"/><circle cx="-25" cy="15" r="12" fill="#20160f"/><circle cx="25" cy="15" r="12" fill="#20160f"/><circle cx="-29" cy="30" r="10" fill="#20160f"/><circle cx="29" cy="30" r="10" fill="#20160f"/><ellipse cx="0" cy="38" rx="26" ry="32" fill="#5d3a28"/><path d="M-27 28C-24 12-12 8 0 8s24 4 27 20C32 2 18-6 0-6s-32 8-27 34z" fill="#20160f"/><path d="M-15 29q5-3 10 0M5 29q5-3 10 0" stroke="#20160f" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="-10" cy="37" r="2.7" fill="#20160f"/><circle cx="10" cy="37" r="2.7" fill="#20160f"/><path d="M0 38v8" stroke="#4e3021" stroke-width="2.4" stroke-linecap="round"/><path d="M-12 51h24c-1 9-6 12-12 12s-11-3-12-12z" fill="#7b1f2f"/><path d="M-10.5 51h21v4h-21z" fill="#fff"/></g></g></g></svg><strong><i aria-hidden="true">×</i>Big smile</strong><p>Mouth closed, with a relaxed expression.</p></li><li class=""><svg viewBox="0 0 140 180" aria-hidden="true"><clipPath id="p5"><rect x="0" y="0" width="140" height="180"/></clipPath><g clip-path="url(#p5)"><rect x="0" y="0" width="140" height="180" fill="#f4f7ff"/><rect x="0" y="0" width="140" height="180" fill="#9ed0c3"/><path d="M8 0v180M30 0v180M52 0v180M74 0v180M96 0v180M118 0v180" stroke="#7dbbab" stroke-width="7"/><rect x="6" y="18" width="40" height="32" fill="#ffb31a" stroke="#17255a" stroke-width="3"/><path d="M112 70c-12-20 8-34 6-50 14 14 20 30 10 50z" fill="#13663c"/><rect x="106" y="68" width="28" height="24" fill="#c2185b"/><g transform="translate(70 40.1) scale(1.580)"><path d="M-66 150c0-46 28-63 66-63s66 17 66 63z" fill="#17255a"/><path d="M-14 58h28v30c-8 11-20 11-28 0z" fill="#b5774c"/><g transform="rotate(0 0 70)"><ellipse cx="0" cy="38" rx="26" ry="32" fill="#c98a5e"/><path d="M-26 42c0 20 10 31 26 31s26-11 26-31c-4 6-8 7-13 6-6-2-20-2-26 0-5 1-9 0-13-6z" fill="#20160f"/><path d="M-31 26C-38 2-22-12 0-12s38 14 31 38C16 8-16 8-31 26z" fill="#ffb31a"/><path d="M-31 24C-16 8 6-2 26-1M-28 12C-14 0 2-6 14-10" stroke="#d98c00" stroke-width="2" fill="none"/><path d="M-15 29q5-3 10 0M5 29q5-3 10 0" stroke="#20160f" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="-10" cy="37" r="2.7" fill="#20160f"/><circle cx="10" cy="37" r="2.7" fill="#20160f"/><path d="M0 38v8" stroke="#b5774c" stroke-width="2.4" stroke-linecap="round"/><path d="M-7 55q7 2 14 0" stroke="#7b2d2d" stroke-width="2.4" stroke-linecap="round" fill="none"/></g></g></g></svg><strong><i aria-hidden="true">×</i>Busy background</strong><p>Find a bare wall and stand a step away from it.</p></li></ul>
+  <ul class="poses"><li class="good"><svg viewBox="0 0 140 180" aria-hidden="true"><clipPath id="p1"><rect x="0" y="0" width="140" height="180"/></clipPath><g clip-path="url(#p1)"><rect x="0" y="0" width="140" height="180" fill="#eef3f5"/><g transform="translate(70 36.3) scale(1.361)"><g transform="rotate(0 0 80)"><path d="M-13 54h26v32c-6 9-20 9-26 0z" fill="#a9b7c4"/><ellipse cx="-25" cy="35" rx="4" ry="8" fill="#b4c1cd"/><ellipse cx="25" cy="35" rx="4" ry="8" fill="#b4c1cd"/><path d="M-25 22C-25 2-14-6 0-6S25 2 25 22c0 26-10 48-25 48S-25 48-25 22z" fill="#c6d1db"/><path d="M4-6c13 1 21 9 21 28 0 26-10 48-25 48 11-8 16-26 16-46C16 10 12 0 4-6z" fill="#b4c1cd"/><path d="M-28 30C-33 2-19-12 2-12c21 0 31 15 26 42-2-7-4-13-8-17C9 14-5 11-13 5c-5 6-12 14-15 25z" fill="#3b4c66"/></g><path d="M-70 160c0-46 12-60 57-76 5 8 21 8 26 0 45 16 57 30 57 76z" fill="#0f2147"/><path d="M-13 82L0 106 13 82l9 6-15 27H-7l-15-27z" fill="#fff"/></g></g></svg><strong><i aria-hidden="true">✓</i>Right</strong><p>Level head, plain wall, space above the hair.</p></li><li class=""><svg viewBox="0 0 140 180" aria-hidden="true"><clipPath id="p2"><rect x="0" y="0" width="140" height="180"/></clipPath><g clip-path="url(#p2)"><rect x="0" y="0" width="140" height="180" fill="#eef3f5"/><g transform="translate(70 23) scale(2.415)"><g transform="rotate(0 0 80)"><path d="M-13 54h26v32c-6 9-20 9-26 0z" fill="#a9b7c4"/><ellipse cx="-25" cy="35" rx="4" ry="8" fill="#b4c1cd"/><ellipse cx="25" cy="35" rx="4" ry="8" fill="#b4c1cd"/><path d="M-25 22C-25 2-14-6 0-6S25 2 25 22c0 26-10 48-25 48S-25 48-25 22z" fill="#c6d1db"/><path d="M4-6c13 1 21 9 21 28 0 26-10 48-25 48 11-8 16-26 16-46C16 10 12 0 4-6z" fill="#b4c1cd"/><path d="M-28 30C-33 2-19-12 2-12c21 0 31 15 26 42-2-7-4-13-8-17C9 14-5 11-13 5c-5 6-12 14-15 25z" fill="#3b4c66"/></g><path d="M-70 160c0-46 12-60 57-76 5 8 21 8 26 0 45 16 57 30 57 76z" fill="#0f2147"/><path d="M-13 82L0 106 13 82l9 6-15 27H-7l-15-27z" fill="#fff"/></g></g></svg><strong><i aria-hidden="true">×</i>Too close</strong><p>Step back so there is room around your head to crop.</p></li><li class=""><svg viewBox="0 0 140 180" aria-hidden="true"><clipPath id="p3"><rect x="0" y="0" width="140" height="180"/></clipPath><g clip-path="url(#p3)"><rect x="0" y="0" width="140" height="180" fill="#eef3f5"/><g transform="translate(70 36.3) scale(1.361)"><g transform="rotate(13 0 80)"><path d="M-13 54h26v32c-6 9-20 9-26 0z" fill="#a9b7c4"/><ellipse cx="-25" cy="35" rx="4" ry="8" fill="#b4c1cd"/><ellipse cx="25" cy="35" rx="4" ry="8" fill="#b4c1cd"/><path d="M-25 22C-25 2-14-6 0-6S25 2 25 22c0 26-10 48-25 48S-25 48-25 22z" fill="#c6d1db"/><path d="M4-6c13 1 21 9 21 28 0 26-10 48-25 48 11-8 16-26 16-46C16 10 12 0 4-6z" fill="#b4c1cd"/><path d="M-28 30C-33 2-19-12 2-12c21 0 31 15 26 42-2-7-4-13-8-17C9 14-5 11-13 5c-5 6-12 14-15 25z" fill="#3b4c66"/></g><path d="M-70 160c0-46 12-60 57-76 5 8 21 8 26 0 45 16 57 30 57 76z" fill="#0f2147"/><path d="M-13 82L0 106 13 82l9 6-15 27H-7l-15-27z" fill="#fff"/></g></g></svg><strong><i aria-hidden="true">×</i>Head tilted</strong><p>Keep both eyes level with the camera.</p></li><li class=""><svg viewBox="0 0 140 180" aria-hidden="true"><clipPath id="p4"><rect x="0" y="0" width="140" height="180"/></clipPath><g clip-path="url(#p4)"><rect x="0" y="0" width="140" height="180" fill="#eef3f5"/><rect width="140" height="180" fill="#dfe6ea"/><rect x="8" y="14" width="38" height="50" fill="#fff" stroke="#8fa3b3" stroke-width="3"/><path d="M14 56l10-16 8 9 5-6 5 13z" fill="#8fa3b3"/><path d="M100 0v180M118 0v180M136 0v180" stroke="#8fa3b3" stroke-width="6"/><path d="M96 40h44M96 92h44" stroke="#8fa3b3" stroke-width="6"/><g transform="translate(70 36.3) scale(1.361)"><g transform="rotate(0 0 80)"><path d="M-13 54h26v32c-6 9-20 9-26 0z" fill="#a9b7c4"/><ellipse cx="-25" cy="35" rx="4" ry="8" fill="#b4c1cd"/><ellipse cx="25" cy="35" rx="4" ry="8" fill="#b4c1cd"/><path d="M-25 22C-25 2-14-6 0-6S25 2 25 22c0 26-10 48-25 48S-25 48-25 22z" fill="#c6d1db"/><path d="M4-6c13 1 21 9 21 28 0 26-10 48-25 48 11-8 16-26 16-46C16 10 12 0 4-6z" fill="#b4c1cd"/><path d="M-28 30C-33 2-19-12 2-12c21 0 31 15 26 42-2-7-4-13-8-17C9 14-5 11-13 5c-5 6-12 14-15 25z" fill="#3b4c66"/></g><path d="M-70 160c0-46 12-60 57-76 5 8 21 8 26 0 45 16 57 30 57 76z" fill="#0f2147"/><path d="M-13 82L0 106 13 82l9 6-15 27H-7l-15-27z" fill="#fff"/></g></g></svg><strong><i aria-hidden="true">×</i>Busy background</strong><p>Use a bare, light wall and stand a step away from it.</p></li></ul>
 </div></section>
 
-<section class="private"><div class="wrap">
-  <h2 class="big">Your photo stays on your device</h2>
-  <ul>
-    <li>Your browser does the cropping, so nothing is uploaded.</li>
-    <li>We only crop and resize. No retouching, no filters, no background swap.</li>
-    <li>No signup and no watermark. <a href="/privacy.html">Read the privacy page</a></li>
-  </ul>
-</div></section>
-
-<!-- GUIDES: frames are drawn to scale -->
-<section class="guides" id="guides"><div class="wrap">
-  <h2 class="big">Every document wants a different photo</h2>
-  <p class="intro">These frames are drawn to scale, with the head at the size PikXit aims for. Open a guide for the full rules.</p>
-  <div class="guide-grid"><a href="/india-passport-photo/"><svg viewBox="0 0 170 170" aria-hidden="true"><rect width="170" height="170" fill="#ffb31a"/><rect x="38.9" y="27.1" width="92.2" height="115.8" fill="#fff"/><clipPath id="g1"><rect x="43.9" y="32.1" width="82.2" height="105.8"/></clipPath><g clip-path="url(#g1)"><rect x="43.9" y="32.1" width="82.2" height="105.8" fill="#e4ecfb"/><g transform="translate(85 52.7) scale(1.064)"><path d="M-66 150c0-46 28-63 66-63s66 17 66 63z" fill="#17255a"/><path d="M-14 58h28v30c-8 11-20 11-28 0z" fill="#b5774c"/><g transform="rotate(0 0 70)"><ellipse cx="0" cy="20" rx="30" ry="32" fill="#20160f"/><ellipse cx="0" cy="38" rx="26" ry="32" fill="#c98a5e"/><path d="M-28 30c1-10 5-16 11-20 11 5 25 4 34-2 6 5 10 12 11 22 3-24-7-38-28-38s-31 14-28 38z" fill="#20160f"/><path d="M-15 29q5-3 10 0M5 29q5-3 10 0" stroke="#20160f" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="-10" cy="37" r="2.7" fill="#20160f"/><circle cx="10" cy="37" r="2.7" fill="#20160f"/><path d="M0 38v8" stroke="#b5774c" stroke-width="2.4" stroke-linecap="round"/><path d="M-7 55q7 2 14 0" stroke="#7b2d2d" stroke-width="2.4" stroke-linecap="round" fill="none"/></g></g></g></svg><strong>Indian passport</strong><span>630 × 810 pixels for Passport Seva</span></a><a href="/oci-photo/"><svg viewBox="0 0 170 170" aria-hidden="true"><rect width="170" height="170" fill="#c2185b"/><rect x="20.1" y="20.1" width="129.9" height="129.9" fill="#fff"/><clipPath id="g2"><rect x="25.1" y="25.1" width="119.9" height="119.9"/></clipPath><g clip-path="url(#g2)"><rect x="25.1" y="25.1" width="119.9" height="119.9" fill="#e4ecfb"/><g transform="translate(85 52.5) scale(1.023)"><path d="M-33 24C-34-6-18-13 0-13S34-6 33 24l5 66c-14 10-62 10-76 0z" fill="#20160f"/><path d="M-66 150c0-46 28-63 66-63s66 17 66 63z" fill="#0f7f86"/><path d="M-14 58h28v30c-8 11-20 11-28 0z" fill="#7a4c31"/><g transform="rotate(0 0 70)"><ellipse cx="0" cy="38" rx="26" ry="32" fill="#8d5a3b"/><path d="M-27 34c0-16 10-24 27-32 17 8 27 16 27 32 6-28-6-44-27-44s-33 16-27 44z" fill="#20160f"/><path d="M-15 29q5-3 10 0M5 29q5-3 10 0" stroke="#20160f" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="-10" cy="37" r="2.7" fill="#20160f"/><circle cx="10" cy="37" r="2.7" fill="#20160f"/><path d="M0 38v8" stroke="#7a4c31" stroke-width="2.4" stroke-linecap="round"/><path d="M-7 55q7 2 14 0" stroke="#7b2d2d" stroke-width="2.4" stroke-linecap="round" fill="none"/></g></g></g></svg><strong>OCI card</strong><span>51 × 51 mm, light background</span></a><a href="/us-visa-photo/"><svg viewBox="0 0 170 170" aria-hidden="true"><rect width="170" height="170" fill="#17255a"/><rect x="20.3" y="20.3" width="129.4" height="129.4" fill="#fff"/><clipPath id="g3"><rect x="25.3" y="25.3" width="119.4" height="119.4"/></clipPath><g clip-path="url(#g3)"><rect x="25.3" y="25.3" width="119.4" height="119.4" fill="#e4ecfb"/><g transform="translate(85 55.5) scale(0.888)"><path d="M-66 150c0-46 28-63 66-63s66 17 66 63z" fill="#c2185b"/><path d="M-14 58h28v30c-8 11-20 11-28 0z" fill="#4e3021"/><g transform="rotate(0 0 70)"><circle cx="0" cy="0" r="12" fill="#20160f"/><circle cx="-14" cy="3" r="13" fill="#20160f"/><circle cx="14" cy="3" r="13" fill="#20160f"/><circle cx="-25" cy="15" r="12" fill="#20160f"/><circle cx="25" cy="15" r="12" fill="#20160f"/><circle cx="-29" cy="30" r="10" fill="#20160f"/><circle cx="29" cy="30" r="10" fill="#20160f"/><ellipse cx="0" cy="38" rx="26" ry="32" fill="#5d3a28"/><path d="M-27 28C-24 12-12 8 0 8s24 4 27 20C32 2 18-6 0-6s-32 8-27 34z" fill="#20160f"/><path d="M-15 29q5-3 10 0M5 29q5-3 10 0" stroke="#20160f" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="-10" cy="37" r="2.7" fill="#20160f"/><circle cx="10" cy="37" r="2.7" fill="#20160f"/><path d="M0 38v8" stroke="#4e3021" stroke-width="2.4" stroke-linecap="round"/><path d="M-7 55q7 2 14 0" stroke="#7b2d2d" stroke-width="2.4" stroke-linecap="round" fill="none"/></g></g></g></svg><strong>US visa</strong><span>600 × 600 pixels, under 240 KB</span></a><a href="/schengen-visa-photo/"><svg viewBox="0 0 170 170" aria-hidden="true"><rect width="170" height="170" fill="#0f7f86"/><rect x="38.9" y="27.1" width="92.2" height="115.8" fill="#fff"/><clipPath id="g4"><rect x="43.9" y="32.1" width="82.2" height="105.8"/></clipPath><g clip-path="url(#g4)"><rect x="43.9" y="32.1" width="82.2" height="105.8" fill="#e4ecfb"/><g transform="translate(85 54.5) scale(0.980)"><path d="M-66 150c0-46 28-63 66-63s66 17 66 63z" fill="#5b3fa0"/><path d="M-14 58h28v30c-8 11-20 11-28 0z" fill="#d69d76"/><g transform="rotate(0 0 70)"><ellipse cx="0" cy="20" rx="30" ry="32" fill="#20160f"/><ellipse cx="0" cy="38" rx="26" ry="32" fill="#e8b48f"/><path d="M-28 30c1-10 5-16 11-20 11 5 25 4 34-2 6 5 10 12 11 22 3-24-7-38-28-38s-31 14-28 38z" fill="#20160f"/><path d="M-15 29q5-3 10 0M5 29q5-3 10 0" stroke="#20160f" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="-10" cy="37" r="2.7" fill="#20160f"/><circle cx="10" cy="37" r="2.7" fill="#20160f"/><path d="M0 38v8" stroke="#d69d76" stroke-width="2.4" stroke-linecap="round"/><path d="M-7 55q7 2 14 0" stroke="#7b2d2d" stroke-width="2.4" stroke-linecap="round" fill="none"/></g></g></g></svg><strong>Schengen visa</strong><span>35 × 45 mm, head 32–36 mm</span></a><a href="/uk-passport-photo/"><svg viewBox="0 0 170 170" aria-hidden="true"><rect width="170" height="170" fill="#7fb2f0"/><rect x="38.9" y="27.1" width="92.2" height="115.8" fill="#fff"/><clipPath id="g5"><rect x="43.9" y="32.1" width="82.2" height="105.8"/></clipPath><g clip-path="url(#g5)"><rect x="43.9" y="32.1" width="82.2" height="105.8" fill="#e4ecfb"/><g transform="translate(85 56) scale(0.916)"><path d="M-66 150c0-46 28-63 66-63s66 17 66 63z" fill="#8f0f42"/><path d="M-14 58h28v30c-8 11-20 11-28 0z" fill="#b5774c"/><g transform="rotate(0 0 70)"><ellipse cx="0" cy="38" rx="26" ry="32" fill="#c98a5e"/><path d="M-26 42c0 20 10 31 26 31s26-11 26-31c-4 6-8 7-13 6-6-2-20-2-26 0-5 1-9 0-13-6z" fill="#20160f"/><path d="M-31 26C-38 2-22-12 0-12s38 14 31 38C16 8-16 8-31 26z" fill="#ffb31a"/><path d="M-31 24C-16 8 6-2 26-1M-28 12C-14 0 2-6 14-10" stroke="#d98c00" stroke-width="2" fill="none"/><path d="M-15 29q5-3 10 0M5 29q5-3 10 0" stroke="#20160f" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="-10" cy="37" r="2.7" fill="#20160f"/><circle cx="10" cy="37" r="2.7" fill="#20160f"/><path d="M0 38v8" stroke="#b5774c" stroke-width="2.4" stroke-linecap="round"/><path d="M-7 55q7 2 14 0" stroke="#7b2d2d" stroke-width="2.4" stroke-linecap="round" fill="none"/></g></g></g></svg><strong>UK passport</strong><span>When to crop, and when not to</span></a></div>
+<section class="section" id="guides"><div class="wrap">
+  <h2>Photo sizes and guides</h2>
+  <p class="intro">Each guide lists the rules and links to where they come from. The outlines are drawn to scale.</p>
+  <table class="sizes"><thead><tr><th></th><th>Document</th><th>Printed size</th><th>Download</th><th>Head, share of height</th></tr></thead><tbody><tr><td><svg viewBox="0 0 56 56" aria-hidden="true"><clipPath id="m0"><rect x="10.5" y="5.5" width="35" height="45"/></clipPath><g clip-path="url(#m0)"><rect x="10.5" y="5.5" width="35" height="45" fill="#e3ebee"/><g transform="translate(28 14.2) scale(0.453)"><g transform="rotate(0 0 80)"><path d="M-13 54h26v32c-6 9-20 9-26 0z" fill="#a9b7c4"/><ellipse cx="-25" cy="35" rx="4" ry="8" fill="#b4c1cd"/><ellipse cx="25" cy="35" rx="4" ry="8" fill="#b4c1cd"/><path d="M-25 22C-25 2-14-6 0-6S25 2 25 22c0 26-10 48-25 48S-25 48-25 22z" fill="#c6d1db"/><path d="M4-6c13 1 21 9 21 28 0 26-10 48-25 48 11-8 16-26 16-46C16 10 12 0 4-6z" fill="#b4c1cd"/><path d="M-28 30C-33 2-19-12 2-12c21 0 31 15 26 42-2-7-4-13-8-17C9 14-5 11-13 5c-5 6-12 14-15 25z" fill="#3b4c66"/></g><path d="M-70 160c0-46 12-60 57-76 5 8 21 8 26 0 45 16 57 30 57 76z" fill="#0f2147"/><path d="M-13 82L0 106 13 82l9 6-15 27H-7l-15-27z" fill="#fff"/></g></g><rect x="10.5" y="5.5" width="35" height="45" fill="none" stroke="#8fa3b3" stroke-width=".8"/></svg></td><th scope="row"><a href="/india-passport-photo/">Indian passport</a></th><td>35 × 45 mm</td><td class="opt">630 × 810 pixels</td><td class="opt">80–85%</td></tr><tr><td><svg viewBox="0 0 56 56" aria-hidden="true"><clipPath id="m1"><rect x="2.5" y="2.5" width="51" height="51"/></clipPath><g clip-path="url(#m1)"><rect x="2.5" y="2.5" width="51" height="51" fill="#e3ebee"/><g transform="translate(28 14.2) scale(0.435)"><g transform="rotate(0 0 80)"><path d="M-13 54h26v32c-6 9-20 9-26 0z" fill="#a9b7c4"/><ellipse cx="-25" cy="35" rx="4" ry="8" fill="#b4c1cd"/><ellipse cx="25" cy="35" rx="4" ry="8" fill="#b4c1cd"/><path d="M-25 22C-25 2-14-6 0-6S25 2 25 22c0 26-10 48-25 48S-25 48-25 22z" fill="#c6d1db"/><path d="M4-6c13 1 21 9 21 28 0 26-10 48-25 48 11-8 16-26 16-46C16 10 12 0 4-6z" fill="#b4c1cd"/><path d="M-28 30C-33 2-19-12 2-12c21 0 31 15 26 42-2-7-4-13-8-17C9 14-5 11-13 5c-5 6-12 14-15 25z" fill="#3b4c66"/></g><path d="M-70 160c0-46 12-60 57-76 5 8 21 8 26 0 45 16 57 30 57 76z" fill="#0f2147"/><path d="M-13 82L0 106 13 82l9 6-15 27H-7l-15-27z" fill="#fff"/></g></g><rect x="2.5" y="2.5" width="51" height="51" fill="none" stroke="#8fa3b3" stroke-width=".8"/></svg></td><th scope="row"><a href="/oci-photo/">OCI card</a></th><td>51 × 51 mm</td><td class="opt">600 × 600 pixels</td><td class="opt">60–80%</td></tr><tr><td><svg viewBox="0 0 56 56" aria-hidden="true"><clipPath id="m2"><rect x="2.6" y="2.6" width="50.8" height="50.8"/></clipPath><g clip-path="url(#m2)"><rect x="2.6" y="2.6" width="50.8" height="50.8" fill="#e3ebee"/><g transform="translate(28 15.5) scale(0.378)"><g transform="rotate(0 0 80)"><path d="M-13 54h26v32c-6 9-20 9-26 0z" fill="#a9b7c4"/><ellipse cx="-25" cy="35" rx="4" ry="8" fill="#b4c1cd"/><ellipse cx="25" cy="35" rx="4" ry="8" fill="#b4c1cd"/><path d="M-25 22C-25 2-14-6 0-6S25 2 25 22c0 26-10 48-25 48S-25 48-25 22z" fill="#c6d1db"/><path d="M4-6c13 1 21 9 21 28 0 26-10 48-25 48 11-8 16-26 16-46C16 10 12 0 4-6z" fill="#b4c1cd"/><path d="M-28 30C-33 2-19-12 2-12c21 0 31 15 26 42-2-7-4-13-8-17C9 14-5 11-13 5c-5 6-12 14-15 25z" fill="#3b4c66"/></g><path d="M-70 160c0-46 12-60 57-76 5 8 21 8 26 0 45 16 57 30 57 76z" fill="#0f2147"/><path d="M-13 82L0 106 13 82l9 6-15 27H-7l-15-27z" fill="#fff"/></g></g><rect x="2.6000000000000014" y="2.6000000000000014" width="50.8" height="50.8" fill="none" stroke="#8fa3b3" stroke-width=".8"/></svg></td><th scope="row"><a href="/us-passport-photo/">US passport</a></th><td>51 × 51 mm</td><td class="opt">600 × 600 pixels</td><td class="opt">50–69%</td></tr><tr><td><svg viewBox="0 0 56 56" aria-hidden="true"><clipPath id="m3"><rect x="2.6" y="2.6" width="50.8" height="50.8"/></clipPath><g clip-path="url(#m3)"><rect x="2.6" y="2.6" width="50.8" height="50.8" fill="#e3ebee"/><g transform="translate(28 15.5) scale(0.378)"><g transform="rotate(0 0 80)"><path d="M-13 54h26v32c-6 9-20 9-26 0z" fill="#a9b7c4"/><ellipse cx="-25" cy="35" rx="4" ry="8" fill="#b4c1cd"/><ellipse cx="25" cy="35" rx="4" ry="8" fill="#b4c1cd"/><path d="M-25 22C-25 2-14-6 0-6S25 2 25 22c0 26-10 48-25 48S-25 48-25 22z" fill="#c6d1db"/><path d="M4-6c13 1 21 9 21 28 0 26-10 48-25 48 11-8 16-26 16-46C16 10 12 0 4-6z" fill="#b4c1cd"/><path d="M-28 30C-33 2-19-12 2-12c21 0 31 15 26 42-2-7-4-13-8-17C9 14-5 11-13 5c-5 6-12 14-15 25z" fill="#3b4c66"/></g><path d="M-70 160c0-46 12-60 57-76 5 8 21 8 26 0 45 16 57 30 57 76z" fill="#0f2147"/><path d="M-13 82L0 106 13 82l9 6-15 27H-7l-15-27z" fill="#fff"/></g></g><rect x="2.6000000000000014" y="2.6000000000000014" width="50.8" height="50.8" fill="none" stroke="#8fa3b3" stroke-width=".8"/></svg></td><th scope="row"><a href="/us-visa-photo/">US visa</a></th><td>51 × 51 mm</td><td class="opt">600 × 600 pixels</td><td class="opt">50–69%</td></tr><tr><td><svg viewBox="0 0 56 56" aria-hidden="true"><clipPath id="m4"><rect x="10.5" y="5.5" width="35" height="45"/></clipPath><g clip-path="url(#m4)"><rect x="10.5" y="5.5" width="35" height="45" fill="#e3ebee"/><g transform="translate(28 15) scale(0.417)"><g transform="rotate(0 0 80)"><path d="M-13 54h26v32c-6 9-20 9-26 0z" fill="#a9b7c4"/><ellipse cx="-25" cy="35" rx="4" ry="8" fill="#b4c1cd"/><ellipse cx="25" cy="35" rx="4" ry="8" fill="#b4c1cd"/><path d="M-25 22C-25 2-14-6 0-6S25 2 25 22c0 26-10 48-25 48S-25 48-25 22z" fill="#c6d1db"/><path d="M4-6c13 1 21 9 21 28 0 26-10 48-25 48 11-8 16-26 16-46C16 10 12 0 4-6z" fill="#b4c1cd"/><path d="M-28 30C-33 2-19-12 2-12c21 0 31 15 26 42-2-7-4-13-8-17C9 14-5 11-13 5c-5 6-12 14-15 25z" fill="#3b4c66"/></g><path d="M-70 160c0-46 12-60 57-76 5 8 21 8 26 0 45 16 57 30 57 76z" fill="#0f2147"/><path d="M-13 82L0 106 13 82l9 6-15 27H-7l-15-27z" fill="#fff"/></g></g><rect x="10.5" y="5.5" width="35" height="45" fill="none" stroke="#8fa3b3" stroke-width=".8"/></svg></td><th scope="row"><a href="/schengen-visa-photo/">Schengen visa</a></th><td>35 × 45 mm</td><td class="opt">413 × 531 pixels</td><td class="opt">71–80%</td></tr><tr><td><svg viewBox="0 0 56 56" aria-hidden="true"><clipPath id="m5"><rect x="10.5" y="5.5" width="35" height="45"/></clipPath><g clip-path="url(#m5)"><rect x="10.5" y="5.5" width="35" height="45" fill="#e3ebee"/><g transform="translate(28 15.7) scale(0.390)"><g transform="rotate(0 0 80)"><path d="M-13 54h26v32c-6 9-20 9-26 0z" fill="#a9b7c4"/><ellipse cx="-25" cy="35" rx="4" ry="8" fill="#b4c1cd"/><ellipse cx="25" cy="35" rx="4" ry="8" fill="#b4c1cd"/><path d="M-25 22C-25 2-14-6 0-6S25 2 25 22c0 26-10 48-25 48S-25 48-25 22z" fill="#c6d1db"/><path d="M4-6c13 1 21 9 21 28 0 26-10 48-25 48 11-8 16-26 16-46C16 10 12 0 4-6z" fill="#b4c1cd"/><path d="M-28 30C-33 2-19-12 2-12c21 0 31 15 26 42-2-7-4-13-8-17C9 14-5 11-13 5c-5 6-12 14-15 25z" fill="#3b4c66"/></g><path d="M-70 160c0-46 12-60 57-76 5 8 21 8 26 0 45 16 57 30 57 76z" fill="#0f2147"/><path d="M-13 82L0 106 13 82l9 6-15 27H-7l-15-27z" fill="#fff"/></g></g><rect x="10.5" y="5.5" width="35" height="45" fill="none" stroke="#8fa3b3" stroke-width=".8"/></svg></td><th scope="row"><a href="/uk-passport-photo/">UK passport, paper form</a></th><td>35 × 45 mm</td><td class="opt">413 × 531 pixels</td><td class="opt">64–76%</td></tr></tbody></table>
   <ul class="more">
-    <li><a href="/passport-photo-rejected/">Passport photo rejected? Find out why</a></li>
-    <li><a href="/passport-photo-size/">Passport photo sizes by country</a></li>
-    <li><a href="/photo-size-50kb/">Make a 3.5 × 4.5 cm photo under 50 KB</a></li>
-    <li><a href="/us-passport-photo/">US passport photo rules</a></li>
+    <li><a href="/passport-photo-size/">All sizes by country</a></li>
+    <li><a href="/photo-size-50kb/">3.5 × 4.5 cm photo under 50 KB</a></li>
     <li><a href="/hi/india-passport-photo/" lang="hi" hreflang="hi">भारतीय पासपोर्ट फोटो, हिन्दी में</a></li>
   </ul>
 </div></section>
 
-<section class="faq" id="faq"><div class="wrap">
-  <h2 class="big">Questions people ask</h2>
+<section class="section quiet" id="faq"><div class="wrap split">
+  <h2>Questions people ask</h2>
   <div class="faq-list">
     <details><summary>Is my photo really kept private?</summary><p>Yes. Finding your face, cropping and resizing all happen in your browser. Your photo is not uploaded. We use Google Analytics to count visits and downloads, and it never receives your photo. See the <a href="/privacy.html">privacy page</a>.</p></details>
     <details><summary>Will my photo be accepted?</summary><p>We can't promise that. PikXit uses published sizes and shows the source for each one, but the issuing authority decides, and rules change. Open the source link before you submit.</p></details>
@@ -345,9 +324,9 @@ select{appearance:none;-webkit-appearance:none;padding-right:36px;text-overflow:
 </div></section>
 
 <!-- FEEDBACK: appears only when CONFIG.formEndpoint is set -->
-<section class="feedback" id="feedback" hidden><div class="wrap">
+<section class="section feedback" id="feedback" hidden><div class="wrap">
   <form id="feedbackForm">
-    <h2 class="big">How did it go?</h2>
+    <h2>How did it go?</h2>
     <fieldset><legend class="sr-only">Rating out of 5</legend><label><input type="radio" name="rating" value="1" required> 1</label><label><input type="radio" name="rating" value="2"> 2</label><label><input type="radio" name="rating" value="3"> 3</label><label><input type="radio" name="rating" value="4"> 4</label><label><input type="radio" name="rating" value="5"> 5</label></fieldset>
     <input type="email" name="email" placeholder="Email (optional)" aria-label="Email (optional)">
     <textarea name="comment" rows="3" placeholder="What worked, and what didn’t?" aria-label="Your comments"></textarea>
@@ -358,8 +337,10 @@ select{appearance:none;-webkit-appearance:none;padding-right:36px;text-overflow:
 </main>
 
 <footer class="site-footer"><div class="wrap">
-  <p>PikXit is an independent tool. It is not connected to any government or passport office.</p>
-  <p><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="https://github.com/tanu7674/Pickxit/issues">Contact</a></p>
+  <div><strong>PikXit</strong><p>An independent photo tool. It is not connected to any government or passport office.</p></div>
+  <div><strong>Photo guides</strong><a href="/india-passport-photo/">Indian passport</a><a href="/oci-photo/">OCI card</a><a href="/us-passport-photo/">US passport</a><a href="/us-visa-photo/">US visa</a><a href="/schengen-visa-photo/">Schengen visa</a><a href="/uk-passport-photo/">UK passport</a></div>
+  <div><strong>Help</strong><a href="/passport-photo-rejected/">Rejected photos</a><a href="/passport-photo-size/">Photo sizes</a><a href="/photo-size-50kb/">Photo under 50 KB</a><a href="/hi/india-passport-photo/" lang="hi" hreflang="hi">हिन्दी</a></div>
+  <div><strong>About</strong><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="https://github.com/tanu7674/Pickxit/issues">Contact</a></div>
 </div></footer>
 
 <!-- CHAT: appears only when CONFIG.chatWorkerUrl is set -->
@@ -476,20 +457,40 @@ function readSpec(){
   if(state.spec && !state.spec.px) state.spec.px = [state.spec.w,state.spec.h].map(v=>Math.round(v/IN*300));
   showSpec();
 }
-/* The curtain opens only when there is a photo to show. */
-function booth(open){
-  $('booth').classList.toggle('open',open); $('slotReady').hidden=!open; $('slotHint').hidden=open; $('result').hidden=!open;
+/* The frame shows a diagram of the chosen size until there is a photo, then the photo at the same scale. */
+function showOutput(photo){
+  $('specimen').style.display=photo?'none':''; $('convertedImg').hidden=!photo;
+  $('slotReady').hidden=$('result').hidden=!photo; $('slotHint').hidden=photo;
+  if(!photo) drawSpecimen();
+}
+function layoutFrame(){
+  const s=state.spec; if(!s) return;
+  const W=Math.min($('stage').clientWidth-176,300), H=$('stage').clientHeight-84;
+  const k=Math.min(W/s.w,H/s.h,7);
+  $('frame').style.width=s.w*k+'px'; $('frame').style.height=s.h*k+'px';
+  $('dimW').firstElementChild.textContent=mm(s.w)+' mm'; $('dimH').firstElementChild.textContent=mm(s.h)+' mm';
+}
+function setHead(top,bottom,label,bad){
+  const d=$('dimHead'); d.hidden=!label; if(!label) return;
+  d.style.top=Math.max(0,top)*100+'%'; d.style.height=(Math.min(1,bottom)-Math.max(0,top))*100+'%';
+  d.classList.toggle('bad',!!bad); d.firstElementChild.innerHTML='Head<br>'+label;
+}
+function drawSpecimen(){
+  const s=state.spec; if(!s) return;
+  const t=s.target,gap=s.eye?.08:s.gap!=null?s.gap:(1-t)*.42,k=s.h*t/82;
+  const v=$('specimen'); v.setAttribute('viewBox',`0 0 ${s.w} ${s.h}`);
+  v.innerHTML=`<rect width="${s.w}" height="${s.h}" fill="#f7f9fa"/><svg x="0" y="0" width="${s.w}" height="${s.h}"><use href="#bust" x="${s.w/2-70*k}" y="${gap*s.h}" width="${140*k}" height="${172*k}"/></svg>`;
+  setHead(gap,gap+t,s.head?Math.round(s.head[0]*100)+'–'+Math.round(s.head[1]*100)+'%':'about '+Math.round(t*100)+'%');
 }
 function mm(v){ return String(Math.round(v*10)/10); }
 function showSpec(){
   const s=state.spec, box=$('specBox');
-  $('boothSign').textContent=s?s.name:'Custom size';
+  $('outputTitle').textContent=s?s.name:'Custom size'; $('stage').style.visibility=s?'':'hidden';
   if(!s){ box.textContent='Enter a width and height between 10 and 150 mm. A file limit must be at least 10 KB.'; return; }
-  let html=`<strong>${mm(s.w)} × ${mm(s.h)} mm</strong> · ${s.px[0]} × ${s.px[1]} pixels${s.maxKB?` · up to ${s.maxKB} KB`:''}`;
-  if(s.note) html+=`<br>${s.note}`;
-  if(s.src) html+=`<br>Source: <a href="${s.src}" target="_blank" rel="noopener">${s.by}</a>`;
-  else html+='<br>Check the head size and background rules for your document.';
+  let html=`<dl><div><dt>Print size</dt><dd>${mm(s.w)} × ${mm(s.h)} mm</dd></div><div><dt>Pixels</dt><dd>${s.px[0]} × ${s.px[1]}</dd></div>${s.maxKB?`<div><dt>File limit</dt><dd>${s.maxKB} KB</dd></div>`:''}</dl>`;
+  html+=s.src?`${s.note} <a href="${s.src}" target="_blank" rel="noopener">Source: ${s.by}</a>`:'Check the head size and background rules for your document.';
   box.innerHTML=html;
+  layoutFrame(); if(!state.photoBlob) drawSpecimen();
 }
 function specChanged(){ readSpec(); resetAdjust(); if(!state.spec) ready(false); if(state.img) render(); }
 
@@ -508,7 +509,7 @@ function loadImage(file){
 }
 async function handleFile(file){
   const run=++state.run;
-  booth(false);
+  showOutput(false);
   setStatus('processing','Looking for your face. The first photo takes a few seconds.',true);
   let img;
   try{ img=await loadImage(file); }
@@ -522,19 +523,19 @@ async function handleFile(file){
   if(state.img) URL.revokeObjectURL(state.img.src);
   state.file=file; state.img=img; state.face=null; state.modelFailed=false;
   track('photo_added',docInfo());
-  $('uploadTitle').textContent='Photo added'; $('uploadHint').textContent='Choose a different one';
+  $('uploadTitle').textContent='Choose a different photo'; $('uploadHint').textContent='or drop it here. JPG, PNG, WEBP or BMP';
   try{ state.face=await findFace(img); }
   catch(e){ console.warn('Face finding failed',e); state.modelFailed=true; }
   if(run!==state.run) return;
   resetAdjust();
   await render();
   if(run!==state.run) return;
-  booth(true);
+  showOutput(true);
   if(state.modelFailed) setStatus('processing','Face finding didn’t load, so please position the crop yourself under “Adjust the crop”.');
   else if(!state.face) setStatus('error','We couldn’t find a face. Try a clearer, front-facing photo, or position the crop yourself under “Adjust the crop”.');
   else setStatus('');
   $('adjust').open=!state.face;
-  if(innerWidth<=940) $('booth').scrollIntoView({behavior:'smooth',block:'start'});
+  if(innerWidth<=900) $('output').scrollIntoView({behavior:'smooth',block:'start'});
 }
 
 /* ── FACE FINDING (runs on this device; files are served from /models) ── */
@@ -722,11 +723,10 @@ async function makeSheet(c,s){
 /* ── CHECKS ── */
 function showChecks(c,s){
   const f=state.face, list=[]; const add=(ok,good,bad)=>list.push([ok,ok?good:bad]);
-  const gT=$('guideTop'),gC=$('guideChin'); gT.hidden=gC.hidden=!f;
+  setHead(0,0,'');
   if(f){
     const top=headTop(), ratio=(f.chin-top)/c.h, pct=Math.round(ratio*100);
-    gT.style.top=(top-c.y)/c.h*100+'%'; gC.style.top=(f.chin-c.y)/c.h*100+'%';
-    gT.hidden=top<c.y||top>c.y+c.h; gC.hidden=f.chin>c.y+c.h||f.chin<c.y;
+    setHead((top-c.y)/c.h,(f.chin-c.y)/c.h,pct+'%',s.head&&(ratio<s.head[0]-.004||ratio>s.head[1]+.004));
     add(f.count===1,'One person in the photo','More than one face found. Only you should be in the photo');
     if(s.head){
       const [a,b]=s.head, range=`${Math.round(a*100)}–${Math.round(b*100)}%`;
@@ -769,8 +769,8 @@ function resetAll(scroll=true){
   state.run++; renderNo++;
   if(state.img) URL.revokeObjectURL(state.img.src);
   Object.assign(state,{file:null,img:null,face:null,photoBlob:null,sheetBlob:null});
-  $('fileInput').value=''; booth(false); setStatus('');
-  $('uploadTitle').textContent='Add your photo'; $('uploadHint').textContent='Choose a file or drop it here. JPG, PNG, WEBP or BMP';
+  $('fileInput').value=''; showOutput(false); setStatus('');
+  $('uploadTitle').textContent='Choose a photo'; $('uploadHint').textContent='or drop it here. JPG, PNG, WEBP or BMP';
   if(scroll) $('uploadZone').scrollIntoView({behavior:'smooth',block:'center'});
 }
 
@@ -827,7 +827,9 @@ function setupContact(){
   zone.addEventListener('dragover',e=>{e.preventDefault();zone.classList.add('drag-over');});
   zone.addEventListener('dragleave',()=>zone.classList.remove('drag-over'));
   zone.addEventListener('drop',e=>{e.preventDefault();zone.classList.remove('drag-over');if(e.dataTransfer.files[0])handleFile(e.dataTransfer.files[0]);});
+  addEventListener('resize',layoutFrame);
   setupContact();
+  if(location.protocol==='file:') setStatus('error','You opened this file directly, so photos can’t be processed. Start a local web server and open http://localhost:8000. The steps are in README.md.');
 })();
 </script>
 </body>

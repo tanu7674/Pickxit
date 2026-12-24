@@ -18,7 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Structured data, language links and a "page not found" page
 
 ### Changed
-- New look: a photo booth whose curtain opens on your photo, signboard lettering and illustrated photo tips
+- New look: one panel for the whole job, with the photo measured against the rules, on a navy and teal design
 - Fonts are served from this site instead of Google Fonts
 - New logo and browser tab icon
 - Indian passport photos are 630 × 810 pixels instead of 51 × 51 mm
