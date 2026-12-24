@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - New look: a photo booth whose curtain opens on your photo, signboard lettering and illustrated photo tips
 - Fonts are served from this site instead of Google Fonts
+- New logo and browser tab icon
 - Indian passport photos are 630 × 810 pixels instead of 51 × 51 mm
 - Documents are listed only when their size has a source, which is linked on the page
 - Google Analytics runs only on pikxit.com

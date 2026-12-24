@@ -33,7 +33,7 @@ button,select,input,textarea{font:inherit;color:inherit;}
 /* ── GUIDE, PRIVACY AND TERMS PAGES ── */
 header .wrap{display:flex;justify-content:space-between;align-items:center;height:72px;}
 header a{font-weight:600;}
-.brand{font:400 27px/1 Shrikhand,Hind,serif;text-decoration:none;}
+.nav-logo-img{display:block;height:44px;width:auto;}
 .top{background:var(--sky);padding:52px 0 48px;}
 .top .has-art{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:48px;align-items:center;}
 .art svg{display:block;width:100%;max-width:320px;margin-left:auto;border-radius:12px;}
