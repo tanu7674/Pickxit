@@ -22,9 +22,11 @@ Then open http://localhost:8000. On a Mac, use `python3`.
 | `models/face-mesh/` | Google's face-finding model, served from this site |
 | `india-passport-photo/`, `oci-photo/`, … | Guide pages |
 | `assets/page.css` | Styles for the guide, privacy and terms pages |
+| `assets/fonts/` | Shrikhand (headings) and Hind (text), served from this site |
 
 ## Common changes
 
+- **Colours:** change the variables at the top of the styles in `index.html`, and the same ones in `assets/page.css`.
 - **Add a document:** add it to `SPECS` in `index.html`, with a link to the source of its size. If you don't have a source, leave it out.
 - **Turn on the feedback form or chat:** fill in `formEndpoint` or `chatWorkerUrl` in `CONFIG` near the start of the script. Each one stays hidden until it has an address. Update `privacy.html` at the same time, because both send visitors' messages to another service.
 - **Link to a document:** `/?country=IN&doc=oci` opens the tool with OCI chosen.

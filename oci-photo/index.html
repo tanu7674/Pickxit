@@ -14,6 +14,7 @@
 <meta property="og:image" content="https://pikxit.com/assets/social.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231d3a6e'/%3E%3Cstop offset='1' stop-color='%239c6b05'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='34' height='34' rx='9' fill='url(%23g)'/%3E%3Cg transform='translate(5,5)' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8'/%3E%3Cpath d='M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8'/%3E%3Cpath d='M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16'/%3E%3Cpath d='M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16'/%3E%3Ccircle cx='12' cy='10.3' r='2.3' fill='%23fff' stroke='none'/%3E%3Cpath d='M7.8 17.2c0-2.4 1.9-4.2 4.2-4.2s4.2 1.8 4.2 4.2' fill='%23fff' stroke='none'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="/assets/fonts/shrikhand-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Google Analytics: live site only, so local testing isn't counted -->
 <script>
   if(/(^|\.)pikxit\.com$/.test(location.hostname)){
@@ -22,17 +23,17 @@
     gtag('js',new Date());gtag('config','G-G4Y4B8BFVW');
   }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Sora:wght@700&display=swap">
 <link rel="stylesheet" href="/assets/page.css">
 </head>
 <body>
-<header><div><a class="brand" href="/">PikXit</a><a href="/#workspace">Make a photo</a></div></header>
+<header><div class="wrap"><a class="brand" href="/">PikXit</a><a href="/#workspace">Make a photo</a></div></header>
 <main>
+<div class="top"><div class="wrap has-art"><div>
 <h1>OCI card photo: 51 × 51 mm square</h1>
 <p class="lead">OCI photos are square, and the background should be light but not white. That is different from an Indian passport photo, so you can't reuse one for the other.</p>
 <p><a class="cta" href="/?country=IN&amp;doc=oci#workspace">Make my OCI photo</a></p>
+</div><div class="art"><svg viewBox="0 0 170 170" aria-hidden="true"><rect width="170" height="170" fill="#c2185b"/><rect x="20.1" y="20.1" width="129.9" height="129.9" fill="#fff"/><clipPath id="g2"><rect x="25.1" y="25.1" width="119.9" height="119.9"/></clipPath><g clip-path="url(#g2)"><rect x="25.1" y="25.1" width="119.9" height="119.9" fill="#e4ecfb"/><g transform="translate(85 52.5) scale(1.023)"><path d="M-33 24C-34-6-18-13 0-13S34-6 33 24l5 66c-14 10-62 10-76 0z" fill="#20160f"/><path d="M-66 150c0-46 28-63 66-63s66 17 66 63z" fill="#0f7f86"/><path d="M-14 58h28v30c-8 11-20 11-28 0z" fill="#7a4c31"/><g transform="rotate(0 0 70)"><ellipse cx="0" cy="38" rx="26" ry="32" fill="#8d5a3b"/><path d="M-27 34c0-16 10-24 27-32 17 8 27 16 27 32 6-28-6-44-27-44s-33 16-27 44z" fill="#20160f"/><path d="M-15 29q5-3 10 0M5 29q5-3 10 0" stroke="#20160f" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="-10" cy="37" r="2.7" fill="#20160f"/><circle cx="10" cy="37" r="2.7" fill="#20160f"/><path d="M0 38v8" stroke="#7a4c31" stroke-width="2.4" stroke-linecap="round"/><path d="M-7 55q7 2 14 0" stroke="#7b2d2d" stroke-width="2.4" stroke-linecap="round" fill="none"/></g></g></g></svg></div></div></div>
+<div class="wrap body">
 <h2>What the rules ask for</h2>
 <table><tr><th scope="row">Printed size</th><td>51 × 51 mm (2 × 2 inches), no border</td></tr><tr><th scope="row">Upload</th><td>Square JPEG, at least 200 × 200 pixels. PikXit makes 600 × 600 and keeps it under 200 KB</td></tr><tr><th scope="row">Background</th><td>Plain and light, but not white</td></tr><tr><th scope="row">Age of photo</th><td>Not older than 6 months</td></tr><tr><th scope="row">Printed and uploaded photo</th><td>Must be the same photo</td></tr></table>
 <p class="src">Source: <a href="https://www.vfsglobal.com/one-pager/india/united-states-of-america/oci-services/pdf/New-OCI-Adult-Foreign-National-by-Naturalization.pdf">OCI checklist, VFS Global USA</a>. Checked 24 December 2026. Rules change, so open the source before you submit.</p>
@@ -43,10 +44,11 @@
 <li>Ask someone to hold the phone at your eye level, about 1.5 metres away. Include your shoulders.</li>
 <li>Turn off beauty, portrait and filter modes.</li>
 <li>Keep your head straight, eyes open and mouth closed.</li></ol><p>A pale grey or cream wall works well for OCI.</p><h2>Printing it</h2><p>Download the 4×6 inch sheet and print it at actual size (100%), with “fit to page” off. Measure one photo with a ruler before you cut.</p>
+</div>
 </main>
-<footer>
+<footer><div class="wrap">
 <p>PikXit is an independent tool. It is not connected to any government or passport office.</p>
 <nav aria-label="More pages"><a href="/india-passport-photo/">Indian passport</a><a href="/us-visa-photo/">US visa</a><a href="/schengen-visa-photo/">Schengen visa</a><a href="/uk-passport-photo/">UK passport</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="https://github.com/tanu7674/Pickxit/issues">Contact</a></nav>
-</footer>
+</div></footer>
 </body>
 </html>

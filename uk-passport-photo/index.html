@@ -14,6 +14,7 @@
 <meta property="og:image" content="https://pikxit.com/assets/social.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231d3a6e'/%3E%3Cstop offset='1' stop-color='%239c6b05'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='34' height='34' rx='9' fill='url(%23g)'/%3E%3Cg transform='translate(5,5)' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8'/%3E%3Cpath d='M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8'/%3E%3Cpath d='M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16'/%3E%3Cpath d='M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16'/%3E%3Ccircle cx='12' cy='10.3' r='2.3' fill='%23fff' stroke='none'/%3E%3Cpath d='M7.8 17.2c0-2.4 1.9-4.2 4.2-4.2s4.2 1.8 4.2 4.2' fill='%23fff' stroke='none'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="/assets/fonts/shrikhand-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Google Analytics: live site only, so local testing isn't counted -->
 <script>
   if(/(^|\.)pikxit\.com$/.test(location.hostname)){
@@ -22,16 +23,16 @@
     gtag('js',new Date());gtag('config','G-G4Y4B8BFVW');
   }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Sora:wght@700&display=swap">
 <link rel="stylesheet" href="/assets/page.css">
 </head>
 <body>
-<header><div><a class="brand" href="/">PikXit</a><a href="/#workspace">Make a photo</a></div></header>
+<header><div class="wrap"><a class="brand" href="/">PikXit</a><a href="/#workspace">Make a photo</a></div></header>
 <main>
+<div class="top"><div class="wrap has-art"><div>
 <h1>UK passport photo: check before you crop</h1>
 <p class="lead">If you apply online, you don't need a cropping tool. GOV.UK crops the photo for you and asks you not to do it yourself.</p>
+</div><div class="art"><svg viewBox="0 0 170 170" aria-hidden="true"><rect width="170" height="170" fill="#7fb2f0"/><rect x="38.9" y="27.1" width="92.2" height="115.8" fill="#fff"/><clipPath id="g5"><rect x="43.9" y="32.1" width="82.2" height="105.8"/></clipPath><g clip-path="url(#g5)"><rect x="43.9" y="32.1" width="82.2" height="105.8" fill="#e4ecfb"/><g transform="translate(85 56) scale(0.916)"><path d="M-66 150c0-46 28-63 66-63s66 17 66 63z" fill="#8f0f42"/><path d="M-14 58h28v30c-8 11-20 11-28 0z" fill="#b5774c"/><g transform="rotate(0 0 70)"><ellipse cx="0" cy="38" rx="26" ry="32" fill="#c98a5e"/><path d="M-26 42c0 20 10 31 26 31s26-11 26-31c-4 6-8 7-13 6-6-2-20-2-26 0-5 1-9 0-13-6z" fill="#20160f"/><path d="M-31 26C-38 2-22-12 0-12s38 14 31 38C16 8-16 8-31 26z" fill="#ffb31a"/><path d="M-31 24C-16 8 6-2 26-1M-28 12C-14 0 2-6 14-10" stroke="#d98c00" stroke-width="2" fill="none"/><path d="M-15 29q5-3 10 0M5 29q5-3 10 0" stroke="#20160f" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="-10" cy="37" r="2.7" fill="#20160f"/><circle cx="10" cy="37" r="2.7" fill="#20160f"/><path d="M0 38v8" stroke="#b5774c" stroke-width="2.4" stroke-linecap="round"/><path d="M-7 55q7 2 14 0" stroke="#7b2d2d" stroke-width="2.4" stroke-linecap="round" fill="none"/></g></g></g></svg></div></div></div>
+<div class="wrap body">
 <h2>Applying online</h2>
 <ul><li>Upload the original photo, showing your head, shoulders and upper body.</li><li>Don't crop it.</li><li>It must be at least 600 × 750 pixels, between 50 KB and 10 MB.</li><li>It must be taken in the last month, against a plain, light background.</li></ul>
 <p class="src">Sources: <a href="https://www.gov.uk/photos-for-passports/digital-photo-rules">GOV.UK digital photo rules</a> and <a href="https://www.passport.service.gov.uk/photo/how-to-take-a-photo">how to take a digital passport photo</a>. Checked 24 December 2026. Rules change, so open the source before you submit.</p>
@@ -46,10 +47,11 @@
 <li>Ask someone to hold the phone at your eye level, about 1.5 metres away. Include your shoulders.</li>
 <li>Turn off beauty, portrait and filter modes.</li>
 <li>Keep your head straight, eyes open and mouth closed.</li></ol>
+</div>
 </main>
-<footer>
+<footer><div class="wrap">
 <p>PikXit is an independent tool. It is not connected to any government or passport office.</p>
 <nav aria-label="More pages"><a href="/india-passport-photo/">Indian passport</a><a href="/oci-photo/">OCI card</a><a href="/us-visa-photo/">US visa</a><a href="/schengen-visa-photo/">Schengen visa</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="https://github.com/tanu7674/Pickxit/issues">Contact</a></nav>
-</footer>
+</div></footer>
 </body>
 </html>
