@@ -1,6 +1,30 @@
+# PikXit
 
+A free passport, visa and OCI photo maker that runs in the browser: [pikxit.com](https://pikxit.com)
 
-**AI-Powered Document Photo Resizing & Optimization**
+It finds the face, crops and resizes to the document's size, checks the result and makes a 4×6 inch print sheet. Photos are never uploaded, retouched or given a new background.
 
-Convert any portrait into a print-ready official document photo in seconds. SnapID Studio uses Claude's vision AI to analyze, crop, and resize photos to meet government specifications for 50+ countries.
+## Run it on your computer
 
+There is nothing to install or build. You do need a local web server, because face finding doesn't work if you open `index.html` by double-clicking it.
+
+```
+python -m http.server 8000
+```
+
+Then open http://localhost:8000. On a Mac, use `python3`.
+
+## Where things are
+
+| Path | What it is |
+|---|---|
+| `index.html` | The whole tool: layout, styles and code |
+| `models/face-mesh/` | Google's face-finding model, served from this site |
+| `india-passport-photo/`, `oci-photo/`, … | Guide pages |
+| `assets/page.css` | Styles for the guide, privacy and terms pages |
+
+## Common changes
+
+- **Add a document:** add it to `SPECS` in `index.html`, with a link to the source of its size. If you don't have a source, leave it out.
+- **Turn on the feedback form or chat:** fill in `formEndpoint` or `chatWorkerUrl` in `CONFIG` near the start of the script. Each one stays hidden until it has an address. Update `privacy.html` at the same time, because both send visitors' messages to another service.
+- **Link to a document:** `/?country=IN&doc=oci` opens the tool with OCI chosen.
