@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Free Passport Photo Maker – No Upload, No Signup | PikXit</title>
-<meta name="description" content="Make a passport, visa or OCI photo at the right size, free. PikXit crops it in your browser, so your photo is never uploaded. Print sheet included.">
+<title>Free Passport Photo Maker and Checker – No Upload | PikXit</title>
+<meta name="description" content="Make a passport, visa or OCI photo at the right size and see what could get it rejected. Free, no signup, and your photo is never uploaded.">
 <link rel="canonical" href="https://pikxit.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PikXit">
-<meta property="og:title" content="Free Passport Photo Maker – No Upload, No Signup | PikXit">
-<meta property="og:description" content="Make a passport, visa or OCI photo at the right size, free. PikXit crops it in your browser, so your photo is never uploaded. Print sheet included.">
+<meta property="og:title" content="Free Passport Photo Maker and Checker – No Upload | PikXit">
+<meta property="og:description" content="Make a passport, visa or OCI photo at the right size and see what could get it rejected. Free, no signup, and your photo is never uploaded.">
 <meta property="og:url" content="https://pikxit.com/">
 <meta property="og:image" content="https://pikxit.com/assets/social.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -24,12 +24,14 @@
     gtag('js',new Date());gtag('config','G-G4Y4B8BFVW');
   }
 </script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "PikXit", "url": "https://pikxit.com/", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Crops and resizes a photo for passports, visas and ID documents in the browser."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://pikxit.com/#org", "name": "PikXit", "url": "https://pikxit.com/", "logo": "https://pikxit.com/assets/apple-touch-icon.png"}, {"@type": "WebSite", "@id": "https://pikxit.com/#site", "name": "PikXit", "url": "https://pikxit.com/", "publisher": {"@id": "https://pikxit.com/#org"}}, {"@type": "WebApplication", "name": "PikXit", "url": "https://pikxit.com/", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Crops, resizes and checks a photo for passports, visas and ID documents in the browser."}]}</script>
 <style>
 /* ── BASE ── */
 @font-face{font-family:Shrikhand;src:url(/assets/fonts/shrikhand-latin-400-normal.woff2) format('woff2');font-display:swap;}
 @font-face{font-family:Hind;font-weight:400;src:url(/assets/fonts/hind-latin-400-normal.woff2) format('woff2');font-display:swap;}
 @font-face{font-family:Hind;font-weight:600 700;src:url(/assets/fonts/hind-latin-600-normal.woff2) format('woff2');font-display:swap;}
+@font-face{font-family:Hind;font-weight:400;src:url(/assets/fonts/hind-devanagari-400-normal.woff2) format('woff2');font-display:swap;unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF;}
+@font-face{font-family:Hind;font-weight:600 700;src:url(/assets/fonts/hind-devanagari-600-normal.woff2) format('woff2');font-display:swap;unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF;}
 :root{
   --ink:#17255a;      /* text, booth */
   --rani:#c2185b;     /* curtain */
@@ -213,6 +215,8 @@ select{appearance:none;-webkit-appearance:none;padding-right:36px;text-overflow:
   .stage{height:350px;}.curtain{height:246px;}.sitter{width:225px;}.photo-frame img{max-height:286px;}
 }
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important;scroll-behavior:auto!important;}}
+.pick-row.three{grid-template-columns:1fr 1fr 1fr;}
+.more{list-style:none;display:flex;flex-wrap:wrap;gap:12px 34px;margin-top:34px;font-weight:600;}
 </style>
 </head>
 <body>
@@ -229,15 +233,16 @@ select{appearance:none;-webkit-appearance:none;padding-right:36px;text-overflow:
   <div class="wrap studio-grid">
     <div class="controls">
       <h1>Passport photos without the photo shop</h1>
-      <p class="lead">Take one at home. PikXit crops it to the size your document needs. It’s free, and your photo never leaves your device.</p>
+      <p class="lead">Take one at home. PikXit crops it to size and shows you what could get it rejected, before you submit. It’s free, and your photo never leaves your device.</p>
 
       <div class="pick-row">
         <div><label class="field" for="country">Issuing country</label><select id="country"></select></div>
         <div id="docGroup"><label class="field" for="docType">Document</label><select id="docType"></select></div>
       </div>
-      <div class="pick-row" id="customSizeGroup" hidden>
+      <div class="pick-row three" id="customSizeGroup" hidden>
         <div><label class="field" for="customW">Width (mm)</label><input type="number" id="customW" min="10" max="150" step="0.1" value="35" inputmode="decimal"></div>
         <div><label class="field" for="customH">Height (mm)</label><input type="number" id="customH" min="10" max="150" step="0.1" value="45" inputmode="decimal"></div>
+        <div><label class="field" for="customKB">Max KB</label><input type="number" id="customKB" min="10" max="5000" placeholder="None" inputmode="numeric"></div>
       </div>
       <div class="spec-box" id="specBox" aria-live="polite"></div>
 
@@ -318,6 +323,13 @@ select{appearance:none;-webkit-appearance:none;padding-right:36px;text-overflow:
   <h2 class="big">Every document wants a different photo</h2>
   <p class="intro">These frames are drawn to scale, with the head at the size PikXit aims for. Open a guide for the full rules.</p>
   <div class="guide-grid"><a href="/india-passport-photo/"><svg viewBox="0 0 170 170" aria-hidden="true"><rect width="170" height="170" fill="#ffb31a"/><rect x="38.9" y="27.1" width="92.2" height="115.8" fill="#fff"/><clipPath id="g1"><rect x="43.9" y="32.1" width="82.2" height="105.8"/></clipPath><g clip-path="url(#g1)"><rect x="43.9" y="32.1" width="82.2" height="105.8" fill="#e4ecfb"/><g transform="translate(85 52.7) scale(1.064)"><path d="M-66 150c0-46 28-63 66-63s66 17 66 63z" fill="#17255a"/><path d="M-14 58h28v30c-8 11-20 11-28 0z" fill="#b5774c"/><g transform="rotate(0 0 70)"><ellipse cx="0" cy="20" rx="30" ry="32" fill="#20160f"/><ellipse cx="0" cy="38" rx="26" ry="32" fill="#c98a5e"/><path d="M-28 30c1-10 5-16 11-20 11 5 25 4 34-2 6 5 10 12 11 22 3-24-7-38-28-38s-31 14-28 38z" fill="#20160f"/><path d="M-15 29q5-3 10 0M5 29q5-3 10 0" stroke="#20160f" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="-10" cy="37" r="2.7" fill="#20160f"/><circle cx="10" cy="37" r="2.7" fill="#20160f"/><path d="M0 38v8" stroke="#b5774c" stroke-width="2.4" stroke-linecap="round"/><path d="M-7 55q7 2 14 0" stroke="#7b2d2d" stroke-width="2.4" stroke-linecap="round" fill="none"/></g></g></g></svg><strong>Indian passport</strong><span>630 × 810 pixels for Passport Seva</span></a><a href="/oci-photo/"><svg viewBox="0 0 170 170" aria-hidden="true"><rect width="170" height="170" fill="#c2185b"/><rect x="20.1" y="20.1" width="129.9" height="129.9" fill="#fff"/><clipPath id="g2"><rect x="25.1" y="25.1" width="119.9" height="119.9"/></clipPath><g clip-path="url(#g2)"><rect x="25.1" y="25.1" width="119.9" height="119.9" fill="#e4ecfb"/><g transform="translate(85 52.5) scale(1.023)"><path d="M-33 24C-34-6-18-13 0-13S34-6 33 24l5 66c-14 10-62 10-76 0z" fill="#20160f"/><path d="M-66 150c0-46 28-63 66-63s66 17 66 63z" fill="#0f7f86"/><path d="M-14 58h28v30c-8 11-20 11-28 0z" fill="#7a4c31"/><g transform="rotate(0 0 70)"><ellipse cx="0" cy="38" rx="26" ry="32" fill="#8d5a3b"/><path d="M-27 34c0-16 10-24 27-32 17 8 27 16 27 32 6-28-6-44-27-44s-33 16-27 44z" fill="#20160f"/><path d="M-15 29q5-3 10 0M5 29q5-3 10 0" stroke="#20160f" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="-10" cy="37" r="2.7" fill="#20160f"/><circle cx="10" cy="37" r="2.7" fill="#20160f"/><path d="M0 38v8" stroke="#7a4c31" stroke-width="2.4" stroke-linecap="round"/><path d="M-7 55q7 2 14 0" stroke="#7b2d2d" stroke-width="2.4" stroke-linecap="round" fill="none"/></g></g></g></svg><strong>OCI card</strong><span>51 × 51 mm, light background</span></a><a href="/us-visa-photo/"><svg viewBox="0 0 170 170" aria-hidden="true"><rect width="170" height="170" fill="#17255a"/><rect x="20.3" y="20.3" width="129.4" height="129.4" fill="#fff"/><clipPath id="g3"><rect x="25.3" y="25.3" width="119.4" height="119.4"/></clipPath><g clip-path="url(#g3)"><rect x="25.3" y="25.3" width="119.4" height="119.4" fill="#e4ecfb"/><g transform="translate(85 55.5) scale(0.888)"><path d="M-66 150c0-46 28-63 66-63s66 17 66 63z" fill="#c2185b"/><path d="M-14 58h28v30c-8 11-20 11-28 0z" fill="#4e3021"/><g transform="rotate(0 0 70)"><circle cx="0" cy="0" r="12" fill="#20160f"/><circle cx="-14" cy="3" r="13" fill="#20160f"/><circle cx="14" cy="3" r="13" fill="#20160f"/><circle cx="-25" cy="15" r="12" fill="#20160f"/><circle cx="25" cy="15" r="12" fill="#20160f"/><circle cx="-29" cy="30" r="10" fill="#20160f"/><circle cx="29" cy="30" r="10" fill="#20160f"/><ellipse cx="0" cy="38" rx="26" ry="32" fill="#5d3a28"/><path d="M-27 28C-24 12-12 8 0 8s24 4 27 20C32 2 18-6 0-6s-32 8-27 34z" fill="#20160f"/><path d="M-15 29q5-3 10 0M5 29q5-3 10 0" stroke="#20160f" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="-10" cy="37" r="2.7" fill="#20160f"/><circle cx="10" cy="37" r="2.7" fill="#20160f"/><path d="M0 38v8" stroke="#4e3021" stroke-width="2.4" stroke-linecap="round"/><path d="M-7 55q7 2 14 0" stroke="#7b2d2d" stroke-width="2.4" stroke-linecap="round" fill="none"/></g></g></g></svg><strong>US visa</strong><span>600 × 600 pixels, under 240 KB</span></a><a href="/schengen-visa-photo/"><svg viewBox="0 0 170 170" aria-hidden="true"><rect width="170" height="170" fill="#0f7f86"/><rect x="38.9" y="27.1" width="92.2" height="115.8" fill="#fff"/><clipPath id="g4"><rect x="43.9" y="32.1" width="82.2" height="105.8"/></clipPath><g clip-path="url(#g4)"><rect x="43.9" y="32.1" width="82.2" height="105.8" fill="#e4ecfb"/><g transform="translate(85 54.5) scale(0.980)"><path d="M-66 150c0-46 28-63 66-63s66 17 66 63z" fill="#5b3fa0"/><path d="M-14 58h28v30c-8 11-20 11-28 0z" fill="#d69d76"/><g transform="rotate(0 0 70)"><ellipse cx="0" cy="20" rx="30" ry="32" fill="#20160f"/><ellipse cx="0" cy="38" rx="26" ry="32" fill="#e8b48f"/><path d="M-28 30c1-10 5-16 11-20 11 5 25 4 34-2 6 5 10 12 11 22 3-24-7-38-28-38s-31 14-28 38z" fill="#20160f"/><path d="M-15 29q5-3 10 0M5 29q5-3 10 0" stroke="#20160f" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="-10" cy="37" r="2.7" fill="#20160f"/><circle cx="10" cy="37" r="2.7" fill="#20160f"/><path d="M0 38v8" stroke="#d69d76" stroke-width="2.4" stroke-linecap="round"/><path d="M-7 55q7 2 14 0" stroke="#7b2d2d" stroke-width="2.4" stroke-linecap="round" fill="none"/></g></g></g></svg><strong>Schengen visa</strong><span>35 × 45 mm, head 32–36 mm</span></a><a href="/uk-passport-photo/"><svg viewBox="0 0 170 170" aria-hidden="true"><rect width="170" height="170" fill="#7fb2f0"/><rect x="38.9" y="27.1" width="92.2" height="115.8" fill="#fff"/><clipPath id="g5"><rect x="43.9" y="32.1" width="82.2" height="105.8"/></clipPath><g clip-path="url(#g5)"><rect x="43.9" y="32.1" width="82.2" height="105.8" fill="#e4ecfb"/><g transform="translate(85 56) scale(0.916)"><path d="M-66 150c0-46 28-63 66-63s66 17 66 63z" fill="#8f0f42"/><path d="M-14 58h28v30c-8 11-20 11-28 0z" fill="#b5774c"/><g transform="rotate(0 0 70)"><ellipse cx="0" cy="38" rx="26" ry="32" fill="#c98a5e"/><path d="M-26 42c0 20 10 31 26 31s26-11 26-31c-4 6-8 7-13 6-6-2-20-2-26 0-5 1-9 0-13-6z" fill="#20160f"/><path d="M-31 26C-38 2-22-12 0-12s38 14 31 38C16 8-16 8-31 26z" fill="#ffb31a"/><path d="M-31 24C-16 8 6-2 26-1M-28 12C-14 0 2-6 14-10" stroke="#d98c00" stroke-width="2" fill="none"/><path d="M-15 29q5-3 10 0M5 29q5-3 10 0" stroke="#20160f" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="-10" cy="37" r="2.7" fill="#20160f"/><circle cx="10" cy="37" r="2.7" fill="#20160f"/><path d="M0 38v8" stroke="#b5774c" stroke-width="2.4" stroke-linecap="round"/><path d="M-7 55q7 2 14 0" stroke="#7b2d2d" stroke-width="2.4" stroke-linecap="round" fill="none"/></g></g></g></svg><strong>UK passport</strong><span>When to crop, and when not to</span></a></div>
+  <ul class="more">
+    <li><a href="/passport-photo-rejected/">Passport photo rejected? Find out why</a></li>
+    <li><a href="/passport-photo-size/">Passport photo sizes by country</a></li>
+    <li><a href="/photo-size-50kb/">Make a 3.5 × 4.5 cm photo under 50 KB</a></li>
+    <li><a href="/us-passport-photo/">US passport photo rules</a></li>
+    <li><a href="/hi/india-passport-photo/" lang="hi" hreflang="hi">भारतीय पासपोर्ट फोटो, हिन्दी में</a></li>
+  </ul>
 </div></section>
 
 <section class="faq" id="faq"><div class="wrap">
@@ -457,8 +469,9 @@ function readSpec(){
   $('docGroup').hidden = custom; $('customSizeGroup').hidden = !custom;
   if(custom){
     const w=parseFloat($('customW').value), h=parseFloat($('customH').value);
-    const ok = w>=10&&w<=150&&h>=10&&h<=150;
-    state.spec = ok ? {name:'Custom size',w,h,target:.72,top:'hair',bg:'light'} : null;
+    const kb=parseFloat($('customKB').value)||0;
+    const ok = w>=10&&w<=150&&h>=10&&h<=150&&(!kb||kb>=10);
+    state.spec = ok ? {name:'Custom size',w,h,target:.72,top:'hair',bg:'light',maxKB:kb||undefined} : null;
   } else state.spec = SPECS[c][$('docType').value];
   if(state.spec && !state.spec.px) state.spec.px = [state.spec.w,state.spec.h].map(v=>Math.round(v/IN*300));
   showSpec();
@@ -471,7 +484,7 @@ function mm(v){ return String(Math.round(v*10)/10); }
 function showSpec(){
   const s=state.spec, box=$('specBox');
   $('boothSign').textContent=s?s.name:'Custom size';
-  if(!s){ box.textContent='Enter a width and height between 10 and 150 mm.'; return; }
+  if(!s){ box.textContent='Enter a width and height between 10 and 150 mm. A file limit must be at least 10 KB.'; return; }
   let html=`<strong>${mm(s.w)} × ${mm(s.h)} mm</strong> · ${s.px[0]} × ${s.px[1]} pixels${s.maxKB?` · up to ${s.maxKB} KB`:''}`;
   if(s.note) html+=`<br>${s.note}`;
   if(s.src) html+=`<br>Source: <a href="${s.src}" target="_blank" rel="noopener">${s.by}</a>`;
@@ -653,7 +666,7 @@ async function withDpi(blob,dpi){
 }
 async function encode(canvas,dpi,maxKB){
   let q=.95, blob=await toBlob(canvas,q);
-  while(maxKB&&blob.size>(maxKB-1)*1000&&q>.35){ q-=.05; blob=await toBlob(canvas,q); }
+  while(maxKB&&blob.size>(maxKB-1)*1000&&q>.2){ q-=.03; blob=await toBlob(canvas,q); }
   return withDpi(blob,dpi);
 }
 function drawPhoto(c,w,h){
@@ -795,14 +808,15 @@ function setupContact(){
 /* ── START ── */
 (function start(){
   $('country').innerHTML=COUNTRIES.map(([v,l])=>`<option value="${v}">${l}</option>`).join('');
-  // Links such as /?country=IN&doc=oci open the tool with that document chosen.
+  // Links such as /?country=IN&doc=oci or /?country=XX&w=35&h=45&kb=50 open the tool with those choices.
   const q=new URLSearchParams(location.search), known=c=>COUNTRIES.some(x=>x[0]===c);
   const asked=(q.get('country')||'').toUpperCase(), local=(navigator.language.split('-')[1]||'').toUpperCase();
   $('country').value=known(asked)?asked:known(local)?local:'IN';
+  [['w','customW'],['h','customH'],['kb','customKB']].forEach(([k,id])=>{ if(q.get(k)) $(id).value=q.get(k); });
   fillDocs(q.get('doc')||'passport'); readSpec();
   $('country').addEventListener('change',()=>{fillDocs('passport');specChanged();});
   $('docType').addEventListener('change',specChanged);
-  ['customW','customH'].forEach(i=>$(i).addEventListener('input',specChanged));
+  ['customW','customH','customKB'].forEach(i=>$(i).addEventListener('input',specChanged));
   ['adjZoom','adjX','adjY'].forEach(i=>$(i).addEventListener('input',render));
   $('adjReset').addEventListener('click',()=>{resetAdjust();render();});
   $('resetBtn').addEventListener('click',()=>resetAll());

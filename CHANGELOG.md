@@ -13,6 +13,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Crop adjustment, a downloadable 4×6 inch print sheet and print resolution saved in each file
 - Guide pages for the Indian passport, OCI, US visa, Schengen visa and UK passport
 - Privacy and terms pages, page descriptions and a social preview image
+- Pages on photo sizes by country, rejected photos, photos under 50 KB and US passports, plus the Indian passport guide in Hindi
+- A maximum file size for custom photos
+- Structured data, language links and a "page not found" page
 
 ### Changed
 - New look: a photo booth whose curtain opens on your photo, signboard lettering and illustrated photo tips
