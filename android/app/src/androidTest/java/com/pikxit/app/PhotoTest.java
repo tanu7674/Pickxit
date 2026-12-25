@@ -106,9 +106,14 @@ public class PhotoTest {
         assertEquals(630, size[0]);
         assertEquals(810, size[1]);
 
-        js("location.href='/passport-photo-size/';1");
-        waitFor("document.title.includes('Drawn to Scale') && document.readyState==='complete'", 30);
-        picture("5-sizes");
+        // Pictures for the Google Play page. None of them shows a real person.
+        String[][] pages = {{"store-2-sizes", "/passport-photo-size/"}, {"store-3-rejected", "/passport-photo-rejected/"},
+                {"store-4-us-visa", "/us-visa-photo/"}, {"store-5-oci", "/oci-photo/"}, {"store-1-home", "/"}};
+        for (String[] page : pages) {
+            js("location.href='" + page[1] + "';1");
+            waitFor("location.pathname==='" + page[1] + "' && document.readyState==='complete' && !!document.querySelector('h1')", 30);
+            picture(page[0]);
+        }
         app.close();
     }
 

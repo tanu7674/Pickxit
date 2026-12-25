@@ -13,6 +13,7 @@ import android.provider.MediaStore;
 import android.util.Base64;
 import android.view.ViewGroup;
 import android.webkit.JavascriptInterface;
+import android.webkit.RenderProcessGoneDetail;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
@@ -244,6 +245,13 @@ public class MainActivity extends ComponentActivity {
             } catch (IOException e) {
                 return notFound();
             }
+        }
+
+        /** Android can close the page to free memory. Start it again instead of crashing. */
+        @Override
+        public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detail) {
+            recreate();
+            return true;
         }
 
         private WebResourceResponse notFound() {
