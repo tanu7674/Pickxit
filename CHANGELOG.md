@@ -1,9 +1,34 @@
 # Changelog
 
-All notable changes to SnapID Studio are documented in this file.
+All notable changes to PikXit (formerly SnapID Studio) are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [2.0.0] — 2026-12-24
+
+### Added
+- Face finding in the browser, so the head is cropped to the size each document asks for
+- Photo checks: head size, eye height, tilt, expression, background and resolution
+- Crop adjustment, a downloadable 4×6 inch print sheet and print resolution saved in each file
+- Guide pages for the Indian passport, OCI, US visa, Schengen visa and UK passport
+- Privacy and terms pages, page descriptions and a social preview image
+- Pages on photo sizes by country, rejected photos, photos under 50 KB and US passports, plus the Indian passport guide in Hindi
+- A maximum file size for custom photos
+- Usage events for each step, a one-tap question after downloading and an optional download counter
+- Structured data, language links and a "page not found" page
+
+### Changed
+- New look: one panel for the whole job, with the photo measured against the rules, on a navy and teal design
+- Fonts are served from this site instead of Google Fonts
+- New logo and browser tab icon
+- Indian passport photos are 630 × 810 pixels instead of 51 × 51 mm
+- Documents are listed only when their size has a source, which is linked on the page
+- Google Analytics runs only on pikxit.com
+
+### Removed
+- The generic 20 × 20 mm fallback, unproven ratings and usage numbers, and the hidden API key option
+- Feedback form and chat are hidden until their addresses are set in `CONFIG`
 
 ## [1.0.0] — 2026-06-29
 
