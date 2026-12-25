@@ -211,6 +211,11 @@ select{appearance:none;-webkit-appearance:none;padding-right:36px;text-overflow:
   .sizes thead,.sizes .opt{display:none;}.sizes td:first-child{width:78px;}
 }
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important;scroll-behavior:auto!important;}}
+.counter{display:block;margin-top:12px;font-weight:600;color:#fff;}
+.ask{margin-top:16px;padding-top:16px;border-top:1px solid var(--line);text-align:center;font-size:15px;}
+.ask>div{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;}
+.ask button{min-height:40px;padding:6px 20px;border:1.5px solid var(--navy);border-radius:8px;background:#fff;font-weight:600;cursor:pointer;}
+.ask button:hover{background:var(--navy);color:#fff;}
 </style>
 </head>
 <body>
@@ -225,7 +230,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:36px;text-overflow:
 <main>
 <section class="top"><div class="wrap">
   <h1>Passport and visa photos, made to the official size</h1>
-  <p class="lead">Add a photo from your phone or computer. PikXit crops it to the published rules and shows what to fix before you submit. Free, with no signup.</p>
+  <p class="lead">Add a photo from your phone or computer. PikXit crops it to the published rules and shows what to fix before you submit. Free, with no signup.<span class="counter" id="counter" hidden></span></p>
 </div></section>
 
 <!-- TOOL -->
@@ -263,6 +268,10 @@ select{appearance:none;-webkit-appearance:none;padding-right:36px;text-overflow:
     <div id="slotReady" hidden>
       <button type="button" class="btn" id="downloadBtn">Download photo</button>
       <p class="photo-meta" id="convertedMeta"></p>
+      <div class="ask" id="ask" role="group" aria-label="Did you get the photo you needed?" hidden>
+        <div id="askButtons"><span>Did you get the photo you needed?</span><button type="button" id="askYes">Yes</button><button type="button" id="askNo">No</button></div>
+        <p id="askThanks" role="status" hidden></p>
+      </div>
     </div>
   </div>
 
@@ -355,10 +364,11 @@ select{appearance:none;-webkit-appearance:none;padding-right:36px;text-overflow:
 
 <script>
 /* ── SETTINGS ──
-   The feedback form and the chat stay hidden until these are filled in. */
+   The feedback form, the chat and the download counter stay hidden until these are filled in. */
 const CONFIG = {
   formEndpoint: '',   // e.g. 'https://formspree.io/f/abcdwxyz'
-  chatWorkerUrl: ''   // e.g. 'https://pikxit-chat.example.workers.dev'
+  chatWorkerUrl: '',  // e.g. 'https://pikxit-chat.example.workers.dev'
+  counterUrl: ''      // e.g. 'https://pikxit-counter.example.workers.dev' (see counter/README.md)
 };
 
 /* ── PHOTO SPECS ──
@@ -436,8 +446,11 @@ const DOC_LABELS = {passport:'Passport',visa:'Visa',oci:'OCI card'};
 const $ = id => document.getElementById(id);
 const state = {file:null,img:null,face:null,spec:null,photoBlob:null,sheetBlob:null,modelFailed:false,run:0};
 
+/* ── USAGE EVENTS (Google Analytics) ──
+   document_selected > photo_added > photo_checked > photo_download, sheet_download > photo_feedback
+   photo_failed records why a photo could not be used. Never send the photo, its file name or what the checks found. */
 function track(name,data){ if(window.gtag) gtag('event',name,data||{}); }
-function docInfo(){ return {country:$('country').value,document:$('country').value==='XX'?'custom':$('docType').value}; }
+function docInfo(){ return {photo_country:$('country').value,photo_document:$('country').value==='XX'?'custom':$('docType').value}; }
 
 /* ── STEP 1: DOCUMENT ── */
 function fillDocs(preferred){
@@ -516,12 +529,13 @@ async function handleFile(file){
   catch(e){
     if(run!==state.run) return;
     resetAll(false);
+    track('photo_failed',{...docInfo(),reason:'cannot_open'});
     const heic=/hei[cf]/i.test(file.type+file.name);
     setStatus('error',heic?'This browser can’t open HEIC photos. Save it as JPG first, or open PikXit on your iPhone.':'This file can’t be opened as a photo. Try a JPG or PNG.');
     return;
   }
   if(state.img) URL.revokeObjectURL(state.img.src);
-  state.file=file; state.img=img; state.face=null; state.modelFailed=false;
+  state.file=file; state.img=img; state.face=null; state.modelFailed=false; state.counted=false; askFeedback(false);
   track('photo_added',docInfo());
   $('uploadTitle').textContent='Choose a different photo'; $('uploadHint').textContent='or drop it here. JPG, PNG, WEBP or BMP';
   try{ state.face=await findFace(img); }
@@ -531,6 +545,8 @@ async function handleFile(file){
   await render();
   if(run!==state.run) return;
   showOutput(true);
+  if(state.modelFailed||!state.face) track('photo_failed',{...docInfo(),reason:state.modelFailed?'model_not_loaded':'no_face'});
+  else track('photo_checked',{...docInfo(),result:$('checks').querySelector('.bad')?'needs_fixes':'passed'});
   if(state.modelFailed) setStatus('processing','Face finding didn’t load, so please position the crop yourself under “Adjust the crop”.');
   else if(!state.face) setStatus('error','We couldn’t find a face. Try a clearer, front-facing photo, or position the crop yourself under “Adjust the crop”.');
   else setStatus('');
@@ -764,7 +780,7 @@ function save(blob,name){
   a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),30000);
 }
-function baseName(){ const i=docInfo(),s=state.spec; return i.country==='XX'?`pikxit_custom_${mm(s.w)}x${mm(s.h)}mm`:`pikxit_${i.country}_${i.document}`.toLowerCase(); }
+function baseName(){ const i=docInfo(),s=state.spec; return i.photo_country==='XX'?`pikxit_custom_${mm(s.w)}x${mm(s.h)}mm`:`pikxit_${i.photo_country}_${i.photo_document}`.toLowerCase(); }
 function resetAll(scroll=true){
   state.run++; renderNo++;
   if(state.img) URL.revokeObjectURL(state.img.src);
@@ -772,6 +788,27 @@ function resetAll(scroll=true){
   $('fileInput').value=''; showOutput(false); setStatus('');
   $('uploadTitle').textContent='Choose a photo'; $('uploadHint').textContent='or drop it here. JPG, PNG, WEBP or BMP';
   if(scroll) $('uploadZone').scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+/* ── ONE-TAP QUESTION AND DOWNLOAD COUNTER ── */
+function askFeedback(show){ $('ask').hidden=!show; $('askButtons').hidden=false; $('askThanks').hidden=true; }
+function answer(yes){
+  track('photo_feedback',{...docInfo(),answer:yes?'yes':'no'});
+  $('askButtons').hidden=true; $('askThanks').hidden=false;
+  $('askThanks').innerHTML=yes?'Thanks for telling us.':'Thanks for telling us. <a href="/passport-photo-rejected/">See what could be wrong</a>, or <a href="https://github.com/tanu7674/Pickxit/issues">tell us more</a>.';
+}
+function downloaded(name){
+  track(name,docInfo());
+  if(state.counted) return;   // one photo counts once, however often it is saved
+  state.counted=true; askFeedback(true);
+  if(CONFIG.counterUrl) fetch(CONFIG.counterUrl,{method:'POST'}).catch(()=>{});
+}
+async function showCounter(){
+  if(!CONFIG.counterUrl) return;
+  try{
+    const {downloads}=await (await fetch(CONFIG.counterUrl)).json();
+    if(downloads>=100){ $('counter').textContent=downloads.toLocaleString('en-IN')+' photos downloaded so far'; $('counter').hidden=false; }
+  }catch(_){ /* no counter is better than a wrong one */ }
 }
 
 /* ── FEEDBACK AND CHAT ── */
@@ -814,21 +851,22 @@ function setupContact(){
   $('country').value=known(asked)?asked:known(local)?local:'IN';
   [['w','customW'],['h','customH'],['kb','customKB']].forEach(([k,id])=>{ if(q.get(k)) $(id).value=q.get(k); });
   fillDocs(q.get('doc')||'passport'); readSpec();
-  $('country').addEventListener('change',()=>{fillDocs('passport');specChanged();});
-  $('docType').addEventListener('change',specChanged);
+  $('country').addEventListener('change',()=>{fillDocs('passport');specChanged();track('document_selected',docInfo());});
+  $('docType').addEventListener('change',()=>{specChanged();track('document_selected',docInfo());});
+  $('askYes').addEventListener('click',()=>answer(true)); $('askNo').addEventListener('click',()=>answer(false));
   ['customW','customH','customKB'].forEach(i=>$(i).addEventListener('input',specChanged));
   ['adjZoom','adjX','adjY'].forEach(i=>$(i).addEventListener('input',render));
   $('adjReset').addEventListener('click',()=>{resetAdjust();render();});
   $('resetBtn').addEventListener('click',()=>resetAll());
-  $('downloadBtn').addEventListener('click',()=>{ if(!state.photoBlob)return; save(state.photoBlob,baseName()+`_${state.spec.px.join('x')}.jpg`); track('photo_download',docInfo()); });
-  $('sheetBtn').addEventListener('click',()=>{ if(!state.sheetBlob)return; save(state.sheetBlob,baseName()+'_print_4x6.jpg'); track('sheet_download',docInfo()); });
+  $('downloadBtn').addEventListener('click',()=>{ if(!state.photoBlob)return; save(state.photoBlob,baseName()+`_${state.spec.px.join('x')}.jpg`); downloaded('photo_download'); });
+  $('sheetBtn').addEventListener('click',()=>{ if(!state.sheetBlob)return; save(state.sheetBlob,baseName()+'_print_4x6.jpg'); downloaded('sheet_download'); });
   $('fileInput').addEventListener('change',e=>{ if(e.target.files[0]) handleFile(e.target.files[0]); });
   const zone=$('uploadZone');
   zone.addEventListener('dragover',e=>{e.preventDefault();zone.classList.add('drag-over');});
   zone.addEventListener('dragleave',()=>zone.classList.remove('drag-over'));
   zone.addEventListener('drop',e=>{e.preventDefault();zone.classList.remove('drag-over');if(e.dataTransfer.files[0])handleFile(e.dataTransfer.files[0]);});
   addEventListener('resize',layoutFrame);
-  setupContact();
+  setupContact(); showCounter();
   if(location.protocol==='file:') setStatus('error','You opened this file directly, so photos can’t be processed. Start a local web server and open http://localhost:8000. The steps are in README.md.');
 })();
 </script>

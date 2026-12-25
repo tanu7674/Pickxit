@@ -21,6 +21,7 @@ Then open http://localhost:8000. On a Mac, use `python3`.
 | `index.html` | The whole tool: layout, styles and code |
 | `models/face-mesh/` | Google's face-finding model, served from this site |
 | `india-passport-photo/`, `oci-photo/`, … | Guide pages |
+| `counter/` | Code and setup steps for the optional download counter |
 | `assets/page.css` | Styles for the guide, privacy and terms pages |
 | `assets/fonts/` | Instrument Sans, and Hind for Hindi, served from this site |
 
@@ -31,3 +32,19 @@ Then open http://localhost:8000. On a Mac, use `python3`.
 - **Turn on the feedback form or chat:** fill in `formEndpoint` or `chatWorkerUrl` in `CONFIG` near the start of the script. Each one stays hidden until it has an address. Update `privacy.html` at the same time, because both send visitors' messages to another service.
 - **Link to a document:** `/?country=IN&doc=oci` opens the tool with OCI chosen. `/?country=XX&w=35&h=45&kb=50` opens a custom size with a file limit.
 - **Add a page:** copy a guide folder, give it its own title, description and canonical link, then add it to `sitemap.xml` and the page footers.
+
+## Measuring use
+
+Google Analytics (`G-G4Y4B8BFVW`) receives these events from pikxit.com. Local testing isn't counted.
+
+| Event | When it is sent | Extra detail |
+|---|---|---|
+| `document_selected` | The country or document is changed | |
+| `photo_added` | A photo opens | |
+| `photo_checked` | The checks finish | `result`: `passed` or `needs_fixes` |
+| `photo_failed` | A photo can't be used | `reason`: `no_face`, `cannot_open` or `model_not_loaded` |
+| `photo_download` | The photo is saved | |
+| `sheet_download` | The print sheet is saved | |
+| `photo_feedback` | "Did you get the photo you needed?" is answered | `answer`: `yes` or `no` |
+
+Every event also carries `photo_country` and `photo_document`. To see these details in reports, add each one as an event-scoped custom dimension in Google Analytics.

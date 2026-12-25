@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Privacy and terms pages, page descriptions and a social preview image
 - Pages on photo sizes by country, rejected photos, photos under 50 KB and US passports, plus the Indian passport guide in Hindi
 - A maximum file size for custom photos
+- Usage events for each step, a one-tap question after downloading and an optional download counter
 - Structured data, language links and a "page not found" page
 
 ### Changed
