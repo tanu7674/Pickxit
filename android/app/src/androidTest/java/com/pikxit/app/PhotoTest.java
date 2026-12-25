@@ -89,7 +89,9 @@ public class PhotoTest {
 
         addTestPhoto();
         waitFor("!document.getElementById('result').hidden && !document.getElementById('downloadBtn').disabled", 180);
-        assertEquals("The face should be found", "true", js("!!state.face"));
+        picture("2-photo");
+        assertEquals("The face should be found. Page says: " + js("document.getElementById('statusText').textContent"),
+                "true", js("!!state.face"));
         js("document.documentElement.style.scrollBehavior='auto';document.getElementById('output').scrollIntoView();1");
         picture("2-photo");
         js("document.getElementById('result').scrollIntoView();1");
