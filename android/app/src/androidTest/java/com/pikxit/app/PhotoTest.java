@@ -53,8 +53,8 @@ public class PhotoTest {
         Thread.sleep(1200);
         Bitmap b = InstrumentationRegistry.getInstrumentation().getUiAutomation().takeScreenshot();
         Context c = InstrumentationRegistry.getInstrumentation().getTargetContext();
-        try (FileOutputStream out = new FileOutputStream(new File(c.getExternalFilesDir(null), name + ".png"))) {
-            b.compress(Bitmap.CompressFormat.PNG, 100, out);
+        try (FileOutputStream out = new FileOutputStream(new File(c.getExternalFilesDir(null), name + ".jpg"))) {
+            b.compress(Bitmap.CompressFormat.JPEG, 92, out);
         }
     }
 

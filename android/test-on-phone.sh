@@ -8,6 +8,6 @@ adb shell am instrument -w com.pikxit.app.test/androidx.test.runner.AndroidJUnit
 adb pull /sdcard/Android/data/com.pikxit.app/files ../screenshots/
 adb logcat -d -s chromium:V AndroidRuntime:E cr_AwContents:V > ../screenshots/log.txt
 # TEMPORARY while setting up
-grep -vE 'cr_|Accessib' ../screenshots/log.txt | cut -c1-400 | tail -60
-for f in ../screenshots/files/*.png; do echo "IMG $(basename $f)"; convert $f -resize 1080x -quality 80 jpg:- | base64 -w 3000 | sed 's/^/B64 /'; done
+grep -vE 'cr_|Accessib|INFO:CONSOLE' ../screenshots/log.txt | cut -c1-400 | sort -u -k6 | tail -25
+for f in ../screenshots/files/*.jpg; do echo "IMG $(basename $f)"; base64 -w 3000 $f | sed 's/^/B64 /'; done
 grep -q '^OK (2 tests)' ../screenshots/result.txt

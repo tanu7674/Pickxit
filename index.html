@@ -571,7 +571,8 @@ function loadMesh(){
       s.onload=res; s.onerror=()=>rej(new Error('Model did not load')); document.head.appendChild(s);
     });
     const mesh=new FaceMesh({locateFile:f=>'models/face-mesh/'+f});
-    mesh.setOptions({maxNumFaces:3,refineLandmarks:false,staticImageMode:true,minDetectionConfidence:.5});
+    // The processor gives the same result as the graphics chip, and some phones' graphics chips can't run this at all.
+    mesh.setOptions({useCpuInference:true,maxNumFaces:3,refineLandmarks:false,staticImageMode:true,minDetectionConfidence:.5});
     mesh.onResults(r=>{meshResult=r.multiFaceLandmarks||[];});
     await mesh.initialize();
     return mesh;
