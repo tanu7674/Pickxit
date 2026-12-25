@@ -216,6 +216,11 @@ select{appearance:none;-webkit-appearance:none;padding-right:36px;text-overflow:
 .ask>div{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;}
 .ask button{min-height:40px;padding:6px 20px;border:1.5px solid var(--navy);border-radius:8px;background:#fff;font-weight:600;cursor:pointer;}
 .ask button:hover{background:var(--navy);color:#fff;}
+#shareBtn{margin-top:10px;}
+/* Inside the Android app */
+.in-app .nav-links .wide,.in-app .lead,.in-app .site-footer div:nth-child(3) a[hreflang]{display:none;}
+.in-app .top{padding:24px 0 176px;}
+.in-app h1{font-size:28px;}
 </style>
 </head>
 <body>
@@ -267,6 +272,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:36px;text-overflow:
     <p id="slotHint">Your photo will appear here, measured against the rules.</p>
     <div id="slotReady" hidden>
       <button type="button" class="btn" id="downloadBtn">Download photo</button>
+      <button type="button" class="btn second" id="shareBtn" hidden>Share photo</button>
       <p class="photo-meta" id="convertedMeta"></p>
       <div class="ask" id="ask" role="group" aria-label="Did you get the photo you needed?" hidden>
         <div id="askButtons"><span>Did you get the photo you needed?</span><button type="button" id="askYes">Yes</button><button type="button" id="askNo">No</button></div>
@@ -323,7 +329,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:36px;text-overflow:
 <section class="section quiet" id="faq"><div class="wrap split">
   <h2>Questions people ask</h2>
   <div class="faq-list">
-    <details><summary>Is my photo really kept private?</summary><p>Yes. Finding your face, cropping and resizing all happen in your browser. Your photo is not uploaded. We use Google Analytics to count visits and downloads, and it never receives your photo. See the <a href="/privacy.html">privacy page</a>.</p></details>
+    <details><summary>Is my photo really kept private?</summary><p>Yes. Finding your face, cropping and resizing all happen in your browser. Your photo is not uploaded. On the website, Google Analytics counts visits and downloads, and it never receives your photo. The Android app has no analytics. See the <a href="/privacy.html">privacy page</a>.</p></details>
     <details><summary>Will my photo be accepted?</summary><p>We can't promise that. PikXit uses published sizes and shows the source for each one, but the issuing authority decides, and rules change. Open the source link before you submit.</p></details>
     <details><summary>Does PikXit use AI to edit my photo?</summary><p>No. A small face-finding model runs on your device to work out where to crop. It does not generate, retouch or change anything in the picture. US passport applications reject photos edited with AI or filters, so start from an unedited photo.</p></details>
     <details><summary>My country or document isn't listed. What can I do?</summary><p>Choose “Other / custom size” and enter the width and height in millimetres. We only list a document when we have found a source for its size.</p></details>
@@ -442,6 +448,8 @@ const SPECS = {
 };
 const DOC_LABELS = {passport:'Passport',visa:'Visa',oci:'OCI card'};
 
+const UPLOAD_HINT = window.PikXitApp ? 'Use your camera or gallery' : 'or drop it here. JPG, PNG, WEBP or BMP';
+
 /* ── STATE ── */
 const $ = id => document.getElementById(id);
 const state = {file:null,img:null,face:null,spec:null,photoBlob:null,sheetBlob:null,modelFailed:false,run:0};
@@ -537,7 +545,7 @@ async function handleFile(file){
   if(state.img) URL.revokeObjectURL(state.img.src);
   state.file=file; state.img=img; state.face=null; state.modelFailed=false; state.counted=false; askFeedback(false);
   track('photo_added',docInfo());
-  $('uploadTitle').textContent='Choose a different photo'; $('uploadHint').textContent='or drop it here. JPG, PNG, WEBP or BMP';
+  $('uploadTitle').textContent='Choose a different photo'; $('uploadHint').textContent=UPLOAD_HINT;
   try{ state.face=await findFace(img); }
   catch(e){ console.warn('Face finding failed',e); state.modelFailed=true; }
   if(run!==state.run) return;
@@ -701,7 +709,7 @@ function drawPhoto(c,w,h){
   return o;
 }
 let renderNo=0;
-function ready(on){ $('downloadBtn').disabled=$('sheetBtn').disabled=!on; }
+function ready(on){ $('downloadBtn').disabled=$('sheetBtn').disabled=$('shareBtn').disabled=!on; }
 async function render(){
   const s=state.spec; if(!s||!state.img) return;
   const no=++renderNo, c=cropBox(), [w,h]=s.px;
@@ -775,7 +783,13 @@ function showChecks(c,s){
 }
 
 /* ── DOWNLOADS ── */
+/* The Android app provides window.PikXitApp, because a web view can't save files by itself. */
+const APP = window.PikXitApp;
+function toApp(method,blob,name){
+  const r=new FileReader(); r.onload=()=>APP[method](r.result.split(',')[1],name); r.readAsDataURL(blob);
+}
 function save(blob,name){
+  if(APP) return toApp('save',blob,name);
   const a=document.createElement('a'),url=URL.createObjectURL(blob);
   a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),30000);
@@ -786,12 +800,12 @@ function resetAll(scroll=true){
   if(state.img) URL.revokeObjectURL(state.img.src);
   Object.assign(state,{file:null,img:null,face:null,photoBlob:null,sheetBlob:null});
   $('fileInput').value=''; showOutput(false); setStatus('');
-  $('uploadTitle').textContent='Choose a photo'; $('uploadHint').textContent='or drop it here. JPG, PNG, WEBP or BMP';
+  $('uploadTitle').textContent='Choose a photo'; $('uploadHint').textContent=UPLOAD_HINT;
   if(scroll) $('uploadZone').scrollIntoView({behavior:'smooth',block:'center'});
 }
 
 /* ── ONE-TAP QUESTION AND DOWNLOAD COUNTER ── */
-function askFeedback(show){ $('ask').hidden=!show; $('askButtons').hidden=false; $('askThanks').hidden=true; }
+function askFeedback(show){ $('ask').hidden=!show||!!APP; $('askButtons').hidden=false; $('askThanks').hidden=true; }
 function answer(yes){
   track('photo_feedback',{...docInfo(),answer:yes?'yes':'no'});
   $('askButtons').hidden=true; $('askThanks').hidden=false;
@@ -866,6 +880,10 @@ function setupContact(){
   zone.addEventListener('dragleave',()=>zone.classList.remove('drag-over'));
   zone.addEventListener('drop',e=>{e.preventDefault();zone.classList.remove('drag-over');if(e.dataTransfer.files[0])handleFile(e.dataTransfer.files[0]);});
   addEventListener('resize',layoutFrame);
+  if(APP){
+    document.documentElement.classList.add('in-app'); $('uploadHint').textContent=UPLOAD_HINT; $('shareBtn').hidden=false;
+    $('shareBtn').addEventListener('click',()=>{ if(state.photoBlob) toApp('share',state.photoBlob,baseName()+`_${state.spec.px.join('x')}.jpg`); });
+  }
   setupContact(); showCounter();
   if(location.protocol==='file:') setStatus('error','You opened this file directly, so photos can’t be processed. Start a local web server and open http://localhost:8000. The steps are in README.md.');
 })();

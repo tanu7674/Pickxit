@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PikXit</string>
+    <string name="choose_photo">Choose a photo</string>
+    <string name="share_photo">Share photo</string>
+    <string name="saved">Saved to your gallery, in Pictures/PikXit</string>
+    <string name="not_saved">The photo couldn’t be saved. Check that your phone has free space.</string>
+    <string name="no_app">No app on this phone can open that</string>
+</resources>

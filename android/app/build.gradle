@@ -1,0 +1,66 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.pikxit.app'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.pikxit.app'   // can never change once the app is on Google Play
+        minSdk 29
+        targetSdk 36
+        versionCode 1                    // raise by one for every upload to Google Play
+        versionName '1.0'
+        testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    androidResources {
+        noCompress 'wasm', 'data', 'binarypb'
+    }
+}
+
+// The app shows the same pages as pikxit.com. They are copied in from the folder above at build time.
+abstract class CopySite extends DefaultTask {
+    @InputFiles @PathSensitive(PathSensitivity.RELATIVE)
+    abstract ConfigurableFileCollection getSite()
+    @OutputDirectory
+    abstract DirectoryProperty getOutputDir()
+    @Inject
+    abstract FileSystemOperations getFs()
+
+    @TaskAction
+    void run() {
+        fs.sync {
+            from(site.asFileTree) { into 'site' }
+            into outputDir
+        }
+    }
+}
+def copySite = tasks.register('copySite', CopySite) {
+    site.from(fileTree(rootDir.parentFile) {
+        include '*.html', 'assets/**', 'models/face-mesh/**', '*-photo/**', 'passport-photo-*/**', 'photo-size-*/**', 'hi/**'
+        exclude '404.html', 'assets/social.png', '**/README.md', '**/*_solution_wasm_bin.*'
+    })
+}
+androidComponents {
+    onVariants(selector().all()) { variant ->
+        variant.sources.assets.addGeneratedSourceDirectory(copySite) { it.outputDir }
+    }
+}
+
+dependencies {
+    implementation 'androidx.activity:activity:1.10.1'
+    implementation 'androidx.core:core:1.16.0'
+    androidTestImplementation 'androidx.test:runner:1.6.2'
+    androidTestImplementation 'androidx.test:core:1.6.1'
+    androidTestImplementation 'androidx.test.ext:junit:1.2.1'
+}
