@@ -13,10 +13,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A 4×6 inch print sheet to download, and the print resolution saved in each file
 - Guide pages, including one in Hindi, plus privacy and terms pages
 - Page titles, descriptions and a sitemap for search engines
+- Usage events for each step, from choosing a document to downloading
 
 ### Changed
 - Indian passport photos are 35 × 45 mm (630 × 810 pixels)
 - Documents are listed only when their size has a source, which is linked on the page
+- On phones the steps run in order, the tool is nearer the top, and text and buttons are larger
 - Fonts are served from this site, and Google Analytics runs only on pikxit.com
 
 ### Removed

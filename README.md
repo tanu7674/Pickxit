@@ -34,4 +34,15 @@ Then open http://localhost:8000. On a Mac, use `python3`.
 
 ## Measuring use
 
-Google Analytics (`G-G4Y4B8BFVW`) counts visits to pikxit.com. Local testing isn't counted.
+Google Analytics (`G-G4Y4B8BFVW`) counts visits to pikxit.com. Local testing isn't counted. It also receives these events:
+
+| Event | When it is sent | Extra detail |
+|---|---|---|
+| `document_selected` | A document and country are chosen | |
+| `photo_added` | A photo opens | |
+| `photo_checked` | The checks finish | `result`: `passed` or `needs_fixes` |
+| `photo_failed` | A photo can't be used | `reason`: `no_face`, `cannot_open` or `model_not_loaded` |
+| `photo_download` | The photo is saved | |
+| `sheet_download` | The print sheet is saved | |
+
+Every event also carries `photo_country` and `photo_document`. To see these details in reports, add each one as an event-scoped custom dimension in Google Analytics.
