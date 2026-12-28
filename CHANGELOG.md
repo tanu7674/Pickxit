@@ -5,6 +5,31 @@ All notable changes to SnapID Studio are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] — 2026-12-28
+
+### Added
+- Face finding in the browser, so the head is cropped to the size each document asks for
+- Photo checks, crop adjustment and a clear message when no face is found
+- A 4×6 inch print sheet to download, and the print resolution saved in each file
+- Guide pages, including one in Hindi, plus privacy and terms pages
+- Page titles, descriptions and a sitemap for search engines
+- An A4 print sheet as well as 4×6 inch
+- iPhone (HEIC) photos open in every browser
+- An About page, and a cookie choice that keeps Google Analytics off until the visitor allows it
+- Usage events for each step, from choosing a document to downloading
+
+### Changed
+- Indian passport photos are 35 × 45 mm (630 × 810 pixels)
+- Documents are listed only when their size has a source, which is linked on the page
+- On phones the steps run in order, the tool is nearer the top, and text and buttons are larger
+- Fonts are served from this site, and Google Analytics runs only on pikxit.com
+
+### Removed
+- The 2 × 2 cm fallback, sizes without a source, and the hidden API key option
+- Ratings, usage numbers and country counts that had nothing behind them
+- The star rating form and chat, which were never connected. A one-tap question after downloading replaces them
+- Repeated text: two FAQ items, the extra tiles, the badge above the heading and the “Smart Crop Engine” box
+
 ## [1.0.0] — 2026-06-29
 
 ### Added
