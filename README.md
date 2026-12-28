@@ -28,7 +28,6 @@ Then open http://localhost:8000. On a Mac, use `python3`.
 
 - **Colours:** change the variables at the top of the styles in `index.html`, and the same ones in `assets/page.css`.
 - **Add a document:** add it to `SPECS` in `index.html`, with a link to the source of its size. If you don't have a source, leave it out.
-- **Turn on the feedback form or chat:** fill in `CHAT_LEAD_ENDPOINT` (a Formspree address) and `CHAT_WORKER_URL` in `index.html`. Each part stays hidden until it has an address. Update `privacy.html` at the same time, because both send visitors' messages to another service.
 - **Link to a document:** `/?country=IN&doc=oci` opens the tool with OCI chosen. `/?country=XX&w=35&h=45&kb=50` opens a custom size with a file limit.
 - **Add a page:** copy a guide folder, give it its own title, description and canonical link, then add it to `sitemap.xml` and the page footers.
 
@@ -44,5 +43,6 @@ Google Analytics (`G-G4Y4B8BFVW`) counts visits to pikxit.com. Local testing isn
 | `photo_failed` | A photo can't be used | `reason`: `no_face`, `cannot_open` or `model_not_loaded` |
 | `photo_download` | The photo is saved | |
 | `sheet_download` | The print sheet is saved | |
+| `photo_feedback` | "Did you get the photo you needed?" is answered | `answer`: `yes` or `no` |
 
 Every event also carries `photo_country` and `photo_document`. To see these details in reports, add each one as an event-scoped custom dimension in Google Analytics.

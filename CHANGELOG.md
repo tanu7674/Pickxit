@@ -24,7 +24,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Removed
 - The 2 × 2 cm fallback, sizes without a source, and the hidden API key option
 - Ratings, usage numbers and country counts that had nothing behind them
-- The feedback form and chat are hidden until their addresses are set
+- The star rating form and chat, which were never connected. A one-tap question after downloading replaces them
+- Repeated text: two FAQ items, the extra tiles, the badge above the heading and the “Smart Crop Engine” box
 
 ## [1.0.0] — 2026-06-29
 
