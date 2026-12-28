@@ -17,14 +17,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/sora-700.woff2" as="font" type="font/woff2" crossorigin>
-<!-- Google Analytics: live site only, so local testing isn't counted -->
-<script>
-  if(/(^|\.)pikxit\.com$/.test(location.hostname)){
-    var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-G4Y4B8BFVW';document.head.appendChild(s);
-    window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};
-    gtag('js',new Date());gtag('config','G-G4Y4B8BFVW');
-  }
-</script>
+<script src="assets/consent.js"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://pikxit.com/#org", "name": "PikXit", "url": "https://pikxit.com/", "logo": "https://pikxit.com/assets/apple-touch-icon.png"}, {"@type": "WebSite", "@id": "https://pikxit.com/#site", "name": "PikXit", "url": "https://pikxit.com/", "publisher": {"@id": "https://pikxit.com/#org"}}, {"@type": "WebApplication", "name": "PikXit", "url": "https://pikxit.com/", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Crops, resizes and checks a photo for passports, visas and ID documents in the browser."}]}</script>
 <style>
 @font-face{font-family:'Inter';font-weight:100 900;src:url(assets/fonts/inter.woff2) format('woff2');font-display:swap;}
@@ -694,6 +687,26 @@ select,input[type="text"]{font-size:16px;min-height:46px;}
   .card-body{padding:18px;}.card-header{padding:14px 18px;}
   .upload-zone{padding:30px 18px;}
 }
+
+/* ── COOKIE CHOICE ── */
+#cookieBar{position:fixed;left:0;right:0;bottom:0;z-index:600;background:#fff;border-top:1px solid var(--border2);box-shadow:0 -8px 30px rgba(15,23,42,.1);padding:12px 24px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px 24px;font-size:14px;line-height:1.5;color:var(--text);}
+#cookieBar p{margin:0;max-width:46em;flex:0 1 auto;}
+#cookieBar a{color:var(--violet);}
+#cookieBar div{display:flex;gap:10px;}
+#cookieBar button{min-height:44px;min-width:104px;padding:0 16px;border-radius:8px;border:1px solid var(--violet);background:#fff;color:var(--violet);font:600 14px 'Inter',Hind,sans-serif;cursor:pointer;}
+#cookieBar button:hover{background:var(--violet-bg);}
+@media(max-width:600px){#cookieBar{padding:12px 16px;}#cookieBar div{width:100%;}#cookieBar button{flex:1;}}
+.site-footer button{background:none;border:none;font:inherit;color:var(--text2);padding:5px 0;cursor:pointer;display:block;text-align:left;}
+.site-footer button:hover{color:var(--violet);text-decoration:underline;}
+
+/* ── PAPER CHOICE ── */
+.paper{display:flex;justify-content:center;gap:8px;border:none;margin-bottom:14px;}
+.paper label{flex:1;max-width:165px;cursor:pointer;}
+.paper input{position:absolute;opacity:0;}
+.paper span{display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--border2);border-radius:8px;background:#fff;font-size:14px;font-weight:600;color:var(--text2);}
+.paper input:checked+span{border-color:var(--violet);background:var(--violet-bg);color:var(--violet);box-shadow:inset 0 0 0 1px var(--violet);}
+.paper input:focus-visible+span{outline:3px solid rgba(29,58,110,.45);outline-offset:2px;}
+#sheetImg.a4{max-width:230px;}
 </style>
 </head>
 <body>
@@ -754,7 +767,7 @@ select,input[type="text"]{font-size:16px;min-height:46px;}
     <div class="flow-node">
       <div class="flow-icon" aria-hidden="true">✨</div>
       <div class="flow-label">Download &amp; Print</div>
-      <div class="flow-caption">Photo and 4×6 inch sheet</div>
+      <div class="flow-caption">Photo and print sheet</div>
     </div>
   </div>
 </section>
@@ -789,6 +802,7 @@ select,input[type="text"]{font-size:16px;min-height:46px;}
               <span class="fmt">PNG</span>
               <span class="fmt">WEBP</span>
               <span class="fmt">BMP</span>
+              <span class="fmt">HEIC</span>
             </div>
           </div>
           <div class="upload-error" id="uploadError" role="alert" hidden></div>
@@ -854,6 +868,10 @@ select,input[type="text"]{font-size:16px;min-height:46px;}
               </div>
               <div class="sheet-preview" id="sheetPreview">
                 <div class="sheet-preview-title"><span aria-hidden="true">🖨️</span> Print Sheet</div>
+                <fieldset class="paper"><legend class="sr-only">Paper size</legend>
+                  <label><input type="radio" name="paper" value="4x6" checked><span>4×6 inch</span></label>
+                  <label><input type="radio" name="paper" value="A4"><span>A4</span></label>
+                </fieldset>
                 <img id="sheetImg" alt="Print sheet preview">
                 <div class="photo-count" id="photoCount"></div>
                 <button class="btn btn-second" id="sheetBtn" onclick="downloadSheet()">Download Print Sheet</button>
@@ -996,7 +1014,7 @@ select,input[type="text"]{font-size:16px;min-height:46px;}
       <button class="faq-question" id="faq-q-4" aria-expanded="false" aria-controls="faq-a-4" onclick="toggleFaq(this)">Can I print multiple photos on one sheet?
         <span class="faq-icon" aria-hidden="true">+</span>
       </button>
-      <div class="faq-answer" id="faq-a-4" role="region" aria-labelledby="faq-q-4" aria-hidden="true"><p>Yes. After converting, press “Download Print Sheet”. Print the 4×6 inch sheet at actual size (100%), and measure one photo before you cut.</p></div>
+      <div class="faq-answer" id="faq-a-4" role="region" aria-labelledby="faq-q-4" aria-hidden="true"><p>Yes. After converting, press “Download Print Sheet”. Choose 4×6 inch or A4 paper, print at actual size (100%), and measure one photo before you cut.</p></div>
     </div>
   </div>
 </section>
@@ -1007,7 +1025,7 @@ select,input[type="text"]{font-size:16px;min-height:46px;}
   <div><strong>PikXit</strong><p>An independent photo tool. It is not connected to any government or passport office.</p></div>
   <div><strong>Photo guides</strong><a href="/india-passport-photo/">Indian passport</a><a href="/oci-photo/">OCI card</a><a href="/us-passport-photo/">US passport</a><a href="/us-visa-photo/">US visa</a><a href="/schengen-visa-photo/">Schengen visa</a><a href="/uk-passport-photo/">UK passport</a></div>
   <div><strong>Help</strong><a href="/passport-photo-rejected/">Rejected photos</a><a href="/passport-photo-size/">Photo sizes</a><a href="/photo-size-50kb/">Photo under 50 KB</a><a href="/hi/india-passport-photo/" lang="hi" hreflang="hi">हिन्दी</a></div>
-  <div><strong>About</strong><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="https://github.com/tanu7674/Pickxit/issues">Contact</a></div>
+  <div><strong>About</strong><a href="/about.html">About PikXit</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/about.html#contact">Contact</a><button type="button" data-cookies>Cookie choice</button></div>
 </div></footer>
 
 
@@ -1117,15 +1135,46 @@ function loadImage(file){
     img.src=url;
   });
 }
+/* iPhone photos (HEIC): most browsers can't open them, so convert them here. The converter loads only when it is needed. */
+async function isHeic(file){
+  const b=new Uint8Array(await file.slice(4,12).arrayBuffer());
+  return /^ftyp(hei|hev|mif1|msf1)/.test(String.fromCharCode(...b));
+}
+let heifReady=null;
+function loadHeif(){
+  return heifReady ||= (async()=>{
+    await new Promise((res,rej)=>{
+      const s=document.createElement('script'); s.src='models/heic/libheif.js';
+      s.onload=res; s.onerror=()=>rej(new Error('Converter did not load')); document.head.appendChild(s);
+    });
+    const r=await fetch('models/heic/libheif.wasm'); if(!r.ok) throw new Error('Converter did not load');
+    return libheif({wasmBinary:await r.arrayBuffer()});
+  })().catch(e=>{heifReady=null;throw e;});
+}
+async function fromHeic(file){
+  const lib=await loadHeif(), images=new lib.HeifDecoder().decode(new Uint8Array(await file.arrayBuffer()));
+  const pic=images.find(i=>i.is_primary&&i.is_primary())||images[0];
+  if(!pic) throw new Error('No picture in the file');
+  const c=document.createElement('canvas'); c.width=pic.get_width(); c.height=pic.get_height();
+  const g=c.getContext('2d'), data=g.createImageData(c.width,c.height);
+  await new Promise((res,rej)=>pic.display(data,d=>d?res():rej(new Error('Could not decode'))));
+  images.forEach(i=>i.free&&i.free()); g.putImageData(data,0,0);
+  return loadImage(await new Promise(r=>c.toBlob(r,'image/jpeg',.97)));
+}
 async function handleFile(file){
   const run=++state.run;
-  let img;
-  try{ img=await loadImage(file); }
+  let img, heic=false;
+  try{
+    img=await loadImage(file).catch(async e=>{
+      heic=await isHeic(file); if(!heic||run!==state.run) throw e;
+      zone.querySelector('p').textContent='Opening your iPhone photo. This can take a few seconds.';
+      return fromHeic(file);
+    });
+  }
   catch(e){
     if(run!==state.run) return;
     resetAll(); track('photo_failed',{...docInfo(),reason:'cannot_open'});
-    const heic=/hei[cf]/i.test(file.type+file.name);
-    $('uploadError').textContent=heic?'This browser can’t open HEIC photos. Save it as JPG first, or open PikXit on your iPhone.':'This file can’t be opened as a photo. Try a JPG or PNG.';
+    $('uploadError').textContent=heic?'This HEIC photo couldn’t be opened. Save it as JPG first, or open PikXit on your iPhone.':'This file can’t be opened as a photo. Try a JPG or PNG.';
     $('uploadError').hidden=false;
     return;
   }
@@ -1396,16 +1445,18 @@ async function render(){
   state.photoBlob=photo; state.sheetBlob=sheet&&sheet.blob; $('downloadBtn').disabled=false; $('sheetBtn').disabled=!sheet;
   setImg('convertedImg',photo);
   $('convertedMeta').textContent=`${w} × ${h} px · ${mm(s.w)} × ${mm(s.h)} mm · ${Math.round(photo.size/1000)} KB`;
-  $('sheetPreview').classList.toggle('visible',!!sheet);
-  if(sheet){ setImg('sheetImg',sheet.blob); $('photoCount').textContent=`${sheet.n} ${sheet.n===1?'copy':'copies'} on a 4×6 inch sheet. Print at actual size (100%), not “fit to page”.`; }
+  $('sheetPreview').classList.toggle('visible',!!sheet); $('sheetImg').classList.toggle('a4',paper()==='A4');
+  if(sheet){ setImg('sheetImg',sheet.blob); $('photoCount').textContent=`${sheet.n} ${sheet.n===1?'copy':'copies'} on ${paper()==='A4'?'an A4':'a 4×6 inch'} sheet. Print at actual size (100%), not “fit to page”.`; }
   showChecks(c,s);
 }
 function setImg(id,blob){ const i=$(id); if(i.src.startsWith('blob:')) URL.revokeObjectURL(i.src); i.src=URL.createObjectURL(blob); }
 
-/* ── PRINT SHEET: 4×6 inches at 300 DPI ── */
+/* ── PRINT SHEET: 4×6 inches or A4, at 300 DPI ── */
+const PAPERS={'4x6':{name:'4×6 inch',sizes:[[1800,1200],[1200,1800]],margin:30},A4:{name:'A4',sizes:[[2480,3508]],margin:71}};   // A4 keeps 6 mm clear, because home printers can't print to the edge
+const paper=()=>document.querySelector('input[name=paper]:checked').value;
 async function makeSheet(c,s){
-  const best=[[1800,1200],[1200,1800]].map(([W,H])=>{
-    const w=Math.round(s.w/IN*300),h=Math.round(s.h/IN*300),gap=12,m=30;
+  const best=PAPERS[paper()].sizes.map(([W,H])=>{
+    const w=Math.round(s.w/IN*300),h=Math.round(s.h/IN*300),gap=12,m=PAPERS[paper()].margin;
     return {W,H,w,h,gap,cols:Math.floor((W-2*m+gap)/(w+gap)),rows:Math.floor((H-2*m+gap)/(h+gap))};
   }).sort((a,b)=>b.cols*b.rows-a.cols*a.rows)[0];
   const n=best.cols*best.rows; if(n<1) return null;
@@ -1463,7 +1514,7 @@ function save(blob,name){
   setTimeout(()=>URL.revokeObjectURL(url),30000);
 }
 /* Asks once per photo, after the first download. */
-function downloaded(name){ track(name,docInfo()); if(!state.asked){ state.asked=true; $('ask').hidden=false; } }
+function downloaded(name,more){ track(name,{...docInfo(),...more}); if(!state.asked){ state.asked=true; $('ask').hidden=false; } }
 function answer(yes){
   track('photo_feedback',{...docInfo(),answer:yes?'yes':'no'});
   $('askButtons').hidden=true; $('askThanks').hidden=false;
@@ -1471,7 +1522,7 @@ function answer(yes){
 }
 function baseName(){ const s=state.spec; return $('docType').value==='custom'?`pikxit_custom_${mm(s.w)}x${mm(s.h)}mm`:`pikxit_${$('country').value}_${$('docType').value}`.toLowerCase(); }
 function downloadImage(){ if(!state.photoBlob) return; downloaded('photo_download'); save(state.photoBlob,`${baseName()}_${state.spec.px.join('x')}.jpg`); }
-function downloadSheet(){ if(!state.sheetBlob) return; downloaded('sheet_download'); save(state.sheetBlob,`${baseName()}_print_sheet_4x6in.jpg`); }
+function downloadSheet(){ if(!state.sheetBlob) return; downloaded('sheet_download',{paper:paper()}); save(state.sheetBlob,`${baseName()}_print_sheet_${paper()==='A4'?'A4':'4x6in'}.jpg`); }
 
 function resetAll(){
   state.run++;
@@ -1489,6 +1540,7 @@ function resetAll(){
   checkCanConvert();
 }
 ['adjZoom','adjX','adjY'].forEach(i=>$(i).addEventListener('input',()=>render()));
+document.querySelectorAll('input[name=paper]').forEach(i=>i.addEventListener('change',()=>render()));
 $('adjReset').addEventListener('click',()=>{resetAdjust();render();});
 ['customW','customH','customKB'].forEach(i=>$(i).addEventListener('input',updateSpec));
 
@@ -1548,6 +1600,8 @@ updateStepTracker();
     [['w','customW'],['h','customH'],['kb','customKB']].forEach(([k,id])=>{ if(parseFloat(q.get(k))) $(id).value=parseFloat(q.get(k)); });
   }else if(SPECS[c]&&SPECS[c][doc]) $('docType').value=doc;
   zone.querySelector('p').textContent=UPLOAD_HINT;
+  // Computers hide HEIC files unless they are named here. iPhones convert photos themselves, but only if they are not.
+  if(!matchMedia('(pointer:coarse)').matches) $('fileInput').accept='image/*,.heic,.heif';
   updateCountries(c); updateSpec();
   if(location.protocol==='file:'){
     $('uploadError').textContent='Face finding needs a web server. See “Run it on your computer” in the README.'; $('uploadError').hidden=false;

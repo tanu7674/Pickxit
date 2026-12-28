@@ -21,6 +21,8 @@ Then open http://localhost:8000. On a Mac, use `python3`.
 | `index.html` | The whole tool: layout, styles and code |
 | `models/face-mesh/` | Google's face-finding model, served from this site |
 | `india-passport-photo/`, `oci-photo/`, … | Guide pages |
+| `models/heic/` | Opens iPhone HEIC photos in browsers that can't |
+| `assets/consent.js` | The cookie choice and Google Analytics |
 | `assets/page.css` | Styles for the guide, privacy and terms pages |
 | `assets/fonts/` | Inter, Sora, and Hind for Hindi, served from this site |
 
@@ -33,7 +35,7 @@ Then open http://localhost:8000. On a Mac, use `python3`.
 
 ## Measuring use
 
-Google Analytics (`G-G4Y4B8BFVW`) counts visits to pikxit.com. Local testing isn't counted. It also receives these events:
+Google Analytics (`G-G4Y4B8BFVW`) counts visits to pikxit.com, only for people who press "Allow" (see `assets/consent.js`). Local testing isn't counted. It also receives these events:
 
 | Event | When it is sent | Extra detail |
 |---|---|---|
@@ -42,7 +44,7 @@ Google Analytics (`G-G4Y4B8BFVW`) counts visits to pikxit.com. Local testing isn
 | `photo_checked` | The checks finish | `result`: `passed` or `needs_fixes` |
 | `photo_failed` | A photo can't be used | `reason`: `no_face`, `cannot_open` or `model_not_loaded` |
 | `photo_download` | The photo is saved | |
-| `sheet_download` | The print sheet is saved | |
+| `sheet_download` | The print sheet is saved | `paper`: `4x6` or `A4` |
 | `photo_feedback` | "Did you get the photo you needed?" is answered | `answer`: `yes` or `no` |
 
 Every event also carries `photo_country` and `photo_document`. To see these details in reports, add each one as an event-scoped custom dimension in Google Analytics.

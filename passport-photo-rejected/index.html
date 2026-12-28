@@ -17,14 +17,7 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/sora-700.woff2" as="font" type="font/woff2" crossorigin>
-<!-- Google Analytics: live site only, so local testing isn't counted -->
-<script>
-  if(/(^|\.)pikxit\.com$/.test(location.hostname)){
-    var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-G4Y4B8BFVW';document.head.appendChild(s);
-    window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};
-    gtag('js',new Date());gtag('config','G-G4Y4B8BFVW');
-  }
-</script>
+<script src="../assets/consent.js"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PikXit", "item": "https://pikxit.com/"}, {"@type": "ListItem", "position": 2, "name": "Rejected photos", "item": "https://pikxit.com/passport-photo-rejected/"}]}</script>
 <link rel="stylesheet" href="../assets/page.css">
 </head>
@@ -52,7 +45,7 @@
   <div><strong>PikXit</strong><p>An independent photo tool. It is not connected to any government or passport office.</p></div>
   <div><strong>Photo guides</strong><a href="/india-passport-photo/">Indian passport</a><a href="/oci-photo/">OCI card</a><a href="/us-passport-photo/">US passport</a><a href="/us-visa-photo/">US visa</a><a href="/schengen-visa-photo/">Schengen visa</a><a href="/uk-passport-photo/">UK passport</a></div>
   <div><strong>Help</strong><a href="/passport-photo-rejected/">Rejected photos</a><a href="/passport-photo-size/">Photo sizes</a><a href="/photo-size-50kb/">Photo under 50 KB</a><a href="/hi/india-passport-photo/" lang="hi" hreflang="hi">हिन्दी</a></div>
-  <div><strong>About</strong><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="https://github.com/tanu7674/Pickxit/issues">Contact</a></div>
+  <div><strong>About</strong><a href="/about.html">About PikXit</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/about.html#contact">Contact</a><button type="button" data-cookies>Cookie choice</button></div>
 </div></footer>
 </body>
 </html>

@@ -13,6 +13,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A 4×6 inch print sheet to download, and the print resolution saved in each file
 - Guide pages, including one in Hindi, plus privacy and terms pages
 - Page titles, descriptions and a sitemap for search engines
+- An A4 print sheet as well as 4×6 inch
+- iPhone (HEIC) photos open in every browser
+- An About page, and a cookie choice that keeps Google Analytics off until the visitor allows it
 - Usage events for each step, from choosing a document to downloading
 
 ### Changed
