@@ -1275,7 +1275,10 @@ async function findFace(img){
   }
   if(!faces.length) return null;
   faces.sort((a,b)=>dist(b[10],b[152])-dist(a[10],a[152]));
-  const count=faces.filter(f=>dist(f[10],f[152])>.35*dist(faces[0][10],faces[0][152])).length;
+  // The finder can report one face twice, so only count faces that don't sit on top of each other.
+  const tall=f=>dist(f[10],f[152]), people=[];
+  for(const f of faces) if(tall(f)>.35*tall(faces[0])&&people.every(q=>dist(f[1],q[1])>.6*tall(q))) people.push(f);
+  const count=people.length;
   let p=faces[0];
   // Second pass on the face alone gives a more exact chin and eye position.
   const f0=dist(p[10],p[152]), cx=(p[234].x+p[454].x)/2, cy=(p[10].y+p[152].y)/2, r=f0*1.1;
